@@ -33,6 +33,7 @@
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
   --color-muted: var(--muted);
+  --color-code: var(--code);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
@@ -108,6 +109,7 @@
     --secondary-foreground: hsl(60 4% 20%);
 
     --muted: hsl(60 6% 96%);
+    --code: hsl(60 8% 97%);
     --muted-foreground: hsl(60 3% 42%);
 
     --accent: hsl(60 10% 90%);
@@ -177,6 +179,7 @@
     --secondary-foreground: hsl(60 6% 90%);
 
     --muted: hsl(60 4% 14%);
+    --code: hsl(60 3% 12%);
     --muted-foreground: hsl(60 3% 62%);
 
     --accent: hsl(60 4% 18%);
@@ -234,5 +237,34 @@
     --sidebar-accent-foreground: hsl(60 6% 90%);
     --sidebar-border: hsl(60 4% 20%);
     --sidebar-ring: hsl(155 18% 62%);
+  }
+}
+
+/* ---------- Docs: highlighted code (Shiki dual theme) ---------- */
+@layer components {
+  .docs-code pre {
+    margin: 0;
+    padding: 1rem;
+    background: transparent !important;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    tab-size: 2;
+  }
+  .docs-code .shiki,
+  .docs-code .shiki span {
+    color: var(--shiki-light);
+  }
+  .dark .docs-code .shiki,
+  .dark .docs-code .shiki span {
+    color: var(--shiki-dark);
+  }
+  .docs-inline-code {
+    border-radius: var(--radius-sm);
+    background: var(--muted);
+    padding: 0.125rem 0.3rem;
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    color: var(--foreground);
   }
 }
