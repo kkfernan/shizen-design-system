@@ -79,8 +79,14 @@ import Demo74 from "./tooltip/default"
 import Demo75 from "./typography/default"
 import Demo76 from "./typography/headings"
 import Demo77 from "./colors/text"
+import Demo78 from "./branded-nav-item/default"
+import Demo79 from "./branded-nav-item/states"
+import Demo80 from "./branded-nav-item/next-link"
 
 export const demos: Record<string, ComponentType> = {
+  "branded-nav-item/default": Demo78,
+  "branded-nav-item/states": Demo79,
+  "branded-nav-item/next-link": Demo80,
   "colors/text": Demo77,
   "accordion/default": Demo0,
   "alert-dialog/default": Demo1,

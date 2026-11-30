@@ -104,6 +104,25 @@ export const components: DocPage[] = [
     examples: [main(), { name: "variants", title: "Variants" }],
   },
   {
+    slug: "branded-nav-item",
+    title: "Branded Nav Item",
+    description: "A navigation link with a sage dot that marks the current page.",
+    section: "components",
+    examples: [
+      main(),
+      {
+        name: "states",
+        title: "States",
+        description: "Idle uses muted text; hover and selected use text-brand. Only selected shows the dot.",
+      },
+      {
+        name: "next-link",
+        title: "With Next.js Link",
+        description: "Use asChild to render a Next.js <Link> with the same styles.",
+      },
+    ],
+  },
+  {
     slug: "breadcrumb",
     title: "Breadcrumb",
     description: "Displays the path to the current resource using a hierarchy of links.",
