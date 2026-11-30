@@ -62,13 +62,13 @@ export default function Home() {
       <main className="mx-auto max-w-4xl px-6">
         {/* Hero */}
         <section className="py-24 sm:py-32">
-          <p className="mb-4 text-sm font-medium tracking-widest text-primary uppercase">
+          <p className="mb-4 text-sm font-medium tracking-widest text-brand uppercase">
             Product Designer
           </p>
           <h1 className="mb-6 text-4xl font-light leading-tight tracking-tight text-foreground sm:text-5xl">
             Designing products people
             <br />
-            <span className="text-primary">actually want to use.</span>
+            <span className="text-brand">actually want to use.</span>
           </h1>
           <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
             I work at the intersection of research, systems thinking, and craft — helping teams ship
@@ -107,7 +107,7 @@ export default function Home() {
                 </span>
                 <div className="flex flex-1 flex-col gap-3">
                   <div className="flex items-start justify-between gap-4">
-                    <h3 className="text-xl font-normal leading-snug text-foreground group-hover:text-primary transition-colors">
+                    <h3 className="text-xl font-normal leading-snug text-foreground group-hover:text-brand transition-colors">
                       {study.title}
                     </h3>
                     <span className="shrink-0 text-sm text-muted-foreground">{study.year}</span>

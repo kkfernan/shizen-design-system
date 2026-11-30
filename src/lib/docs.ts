@@ -25,7 +25,15 @@ export const foundations: DocPage[] = [
     description:
       "Semantic color tokens for surfaces, text, borders and charts. Every token has a light and dark value.",
     section: "foundations",
-    examples: [main("Tokens")],
+    examples: [
+      main("Tokens"),
+      {
+        name: "text",
+        title: "Text",
+        description:
+          "Use text-brand for sage text and links. It meets WCAG AA (4.5:1) on every surface in light and dark mode; text-primary does not.",
+      },
+    ],
   },
   {
     slug: "radius",

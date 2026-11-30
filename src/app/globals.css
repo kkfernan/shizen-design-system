@@ -38,6 +38,8 @@
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
+  /* Sage text that meets WCAG AA (4.5:1) on every surface — use as text-brand */
+  --color-brand: var(--text-brand);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -102,8 +104,12 @@
     --background: hsl(60 14% 99%);
     --foreground: hsl(60 2% 10%);
 
-    --primary: hsl(155 18% 45%);
+    /* 4.6:1 with white text (WCAG AA) */
+    --primary: hsl(155 20% 41%);
     --primary-foreground: hsl(0 0% 100%);
+
+    /* Sage for text on neutral surfaces. --primary is too light for text (3.9:1); this is 4.7:1+ */
+    --text-brand: hsl(155 22% 35%);
 
     --secondary: hsl(60 8% 94%);
     --secondary-foreground: hsl(60 4% 20%);
@@ -124,7 +130,7 @@
     --border-subdued: hsl(60 6% 93%);
     --border-strong: hsl(60 2% 15%);
     --input: hsl(60 8% 87%);
-    --ring: hsl(155 18% 45%);
+    --ring: hsl(155 20% 41%);
 
     --radius: 0.5rem;
 
@@ -160,12 +166,12 @@
 
     --sidebar: hsl(60 8% 97%);
     --sidebar-foreground: hsl(60 2% 10%);
-    --sidebar-primary: hsl(155 18% 45%);
+    --sidebar-primary: hsl(155 20% 41%);
     --sidebar-primary-foreground: hsl(0 0% 100%);
     --sidebar-accent: hsl(60 10% 90%);
     --sidebar-accent-foreground: hsl(60 4% 20%);
     --sidebar-border: hsl(60 8% 87%);
-    --sidebar-ring: hsl(155 18% 45%);
+    --sidebar-ring: hsl(155 20% 41%);
   }
 
   .dark {
@@ -173,7 +179,10 @@
     --foreground: hsl(60 14% 99%);
 
     --primary: hsl(155 18% 62%);
-    --primary-foreground: hsl(0 0% 100%);
+    /* Dark text on the light sage: 7.4:1 (white was 2.4:1) */
+    --primary-foreground: hsl(60 2% 10%);
+
+    --text-brand: hsl(155 18% 62%);
 
     --secondary: hsl(60 4% 16%);
     --secondary-foreground: hsl(60 6% 90%);

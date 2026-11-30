@@ -78,8 +78,10 @@ import Demo73 from "./toggle/outline"
 import Demo74 from "./tooltip/default"
 import Demo75 from "./typography/default"
 import Demo76 from "./typography/headings"
+import Demo77 from "./colors/text"
 
 export const demos: Record<string, ComponentType> = {
+  "colors/text": Demo77,
   "accordion/default": Demo0,
   "alert-dialog/default": Demo1,
   "alert/default": Demo2,
