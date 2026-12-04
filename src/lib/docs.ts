@@ -320,6 +320,20 @@ export const components: DocPage[] = [
     examples: [main()],
   },
   {
+    slug: "left-navigation",
+    title: "Left Navigation",
+    description: "Full-height side navigation with a header, a list of links and footer actions.",
+    section: "components",
+    examples: [
+      main("Level 1"),
+      {
+        name: "level-2",
+        title: "Level 2",
+        description: "For pages one level down: a breadcrumb in the header and the page headings as links.",
+      },
+    ],
+  },
+  {
     slug: "menubar",
     title: "Menubar",
     description: "A visually persistent menu common in desktop applications.",

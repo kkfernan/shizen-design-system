@@ -82,8 +82,12 @@ import Demo77 from "./colors/text"
 import Demo78 from "./branded-nav-item/default"
 import Demo79 from "./branded-nav-item/states"
 import Demo80 from "./branded-nav-item/next-link"
+import Demo81 from "./left-navigation/default"
+import Demo82 from "./left-navigation/level-2"
 
 export const demos: Record<string, ComponentType> = {
+  "left-navigation/default": Demo81,
+  "left-navigation/level-2": Demo82,
   "branded-nav-item/default": Demo78,
   "branded-nav-item/states": Demo79,
   "branded-nav-item/next-link": Demo80,
