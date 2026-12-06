@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
-import { components, docHref, foundations, gettingStarted } from "@/lib/docs"
+import { componentGroups, docHref, foundations, gettingStarted } from "@/lib/docs"
 import { cn } from "@/lib/utils"
 
 const groups = [
@@ -12,10 +12,10 @@ const groups = [
     label: "Foundations",
     items: foundations.map((p) => ({ title: p.title, href: docHref(p) })),
   },
-  {
-    label: "Components",
-    items: components.map((p) => ({ title: p.title, href: docHref(p) })),
-  },
+  ...componentGroups.map((group) => ({
+    label: group.title,
+    items: group.pages.map((p) => ({ title: p.title, href: docHref(p) })),
+  })),
 ]
 
 export function DocsNav({ onNavigate }: { onNavigate?: () => void }) {

@@ -38,6 +38,98 @@
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
+  /* Color primitives — raw ramps, 100 (lightest) to 1200 (darkest). Use as bg-sage-600, text-neutral-700 ... */
+  --color-neutral-*: initial;
+  --color-sage-*: initial;
+  --color-red-*: initial;
+  --color-amber-*: initial;
+  --color-blue-*: initial;
+  --color-purple-*: initial;
+  --color-salem-*: initial;
+  --color-neutral-100: var(--neutral-100);
+  --color-neutral-200: var(--neutral-200);
+  --color-neutral-300: var(--neutral-300);
+  --color-neutral-400: var(--neutral-400);
+  --color-neutral-500: var(--neutral-500);
+  --color-neutral-600: var(--neutral-600);
+  --color-neutral-700: var(--neutral-700);
+  --color-neutral-800: var(--neutral-800);
+  --color-neutral-900: var(--neutral-900);
+  --color-neutral-1000: var(--neutral-1000);
+  --color-neutral-1100: var(--neutral-1100);
+  --color-neutral-1200: var(--neutral-1200);
+  --color-sage-100: var(--sage-100);
+  --color-sage-200: var(--sage-200);
+  --color-sage-300: var(--sage-300);
+  --color-sage-400: var(--sage-400);
+  --color-sage-500: var(--sage-500);
+  --color-sage-600: var(--sage-600);
+  --color-sage-700: var(--sage-700);
+  --color-sage-800: var(--sage-800);
+  --color-sage-900: var(--sage-900);
+  --color-sage-1000: var(--sage-1000);
+  --color-sage-1100: var(--sage-1100);
+  --color-sage-1200: var(--sage-1200);
+  --color-red-100: var(--red-100);
+  --color-red-200: var(--red-200);
+  --color-red-300: var(--red-300);
+  --color-red-400: var(--red-400);
+  --color-red-500: var(--red-500);
+  --color-red-600: var(--red-600);
+  --color-red-700: var(--red-700);
+  --color-red-800: var(--red-800);
+  --color-red-900: var(--red-900);
+  --color-red-1000: var(--red-1000);
+  --color-red-1100: var(--red-1100);
+  --color-red-1200: var(--red-1200);
+  --color-amber-100: var(--amber-100);
+  --color-amber-200: var(--amber-200);
+  --color-amber-300: var(--amber-300);
+  --color-amber-400: var(--amber-400);
+  --color-amber-500: var(--amber-500);
+  --color-amber-600: var(--amber-600);
+  --color-amber-700: var(--amber-700);
+  --color-amber-800: var(--amber-800);
+  --color-amber-900: var(--amber-900);
+  --color-amber-1000: var(--amber-1000);
+  --color-amber-1100: var(--amber-1100);
+  --color-amber-1200: var(--amber-1200);
+  --color-blue-100: var(--blue-100);
+  --color-blue-200: var(--blue-200);
+  --color-blue-300: var(--blue-300);
+  --color-blue-400: var(--blue-400);
+  --color-blue-500: var(--blue-500);
+  --color-blue-600: var(--blue-600);
+  --color-blue-700: var(--blue-700);
+  --color-blue-800: var(--blue-800);
+  --color-blue-900: var(--blue-900);
+  --color-blue-1000: var(--blue-1000);
+  --color-blue-1100: var(--blue-1100);
+  --color-blue-1200: var(--blue-1200);
+  --color-purple-100: var(--purple-100);
+  --color-purple-200: var(--purple-200);
+  --color-purple-300: var(--purple-300);
+  --color-purple-400: var(--purple-400);
+  --color-purple-500: var(--purple-500);
+  --color-purple-600: var(--purple-600);
+  --color-purple-700: var(--purple-700);
+  --color-purple-800: var(--purple-800);
+  --color-purple-900: var(--purple-900);
+  --color-purple-1000: var(--purple-1000);
+  --color-purple-1100: var(--purple-1100);
+  --color-purple-1200: var(--purple-1200);
+  --color-salem-100: var(--salem-100);
+  --color-salem-200: var(--salem-200);
+  --color-salem-300: var(--salem-300);
+  --color-salem-400: var(--salem-400);
+  --color-salem-500: var(--salem-500);
+  --color-salem-600: var(--salem-600);
+  --color-salem-700: var(--salem-700);
+  --color-salem-800: var(--salem-800);
+  --color-salem-900: var(--salem-900);
+  --color-salem-1000: var(--salem-1000);
+  --color-salem-1100: var(--salem-1100);
+  --color-salem-1200: var(--salem-1200);
   /* Sage text that meets WCAG AA (4.5:1) on every surface — use as text-brand */
   --color-brand: var(--text-brand);
   --color-popover-foreground: var(--popover-foreground);
@@ -86,6 +178,12 @@
   --shadow-2xl: var(--elevation-5);
 }
 
+/* surface-* sets a background from any color token or primitive: surface-primary, surface-card, surface-sage-600.
+   Same result as bg-*, with a name that says what it does. */
+@utility surface-* {
+  background-color: --value(--color-*);
+}
+
 @layer base {
   * {
     border-color: var(--border);
@@ -100,37 +198,142 @@
     font-family: var(--font-heading);
   }
 
+  /* ---------- Color primitives ----------
+     Raw ramps. Components never use these directly — semantic tokens below point at them.
+     100 = lightest, 1200 = darkest. Text pairs were checked for WCAG AA (4.5:1) in light and dark. */
   :root {
-    --background: hsl(60 14% 99%);
-    --foreground: hsl(60 2% 10%);
+    /* Neutral — warm gray for surfaces, borders and text */
+    --neutral-100: hsl(60 14% 99%);
+    --neutral-200: hsl(60 7% 96%);
+    --neutral-300: hsl(60 8% 94%);
+    --neutral-400: hsl(60 10% 90%);
+    --neutral-500: hsl(60 8% 87%);
+    --neutral-600: hsl(60 3% 62%);
+    --neutral-700: hsl(60 3% 39%);
+    --neutral-800: hsl(60 4% 20%);
+    --neutral-900: hsl(60 3% 16%);
+    --neutral-1000: hsl(60 4% 14%);
+    --neutral-1100: hsl(60 2% 12%);
+    --neutral-1200: hsl(60 2% 10%);
 
-    /* 4.6:1 with white text (WCAG AA) */
-    --primary: hsl(155 20% 41%);
-    --primary-foreground: hsl(0 0% 100%);
+    /* Sage — brand */
+    --sage-100: hsl(155 20% 96%);
+    --sage-200: hsl(155 20% 91%);
+    --sage-300: hsl(155 18% 85%);
+    --sage-400: hsl(155 18% 74%);
+    --sage-500: hsl(155 18% 62%);
+    --sage-600: hsl(155 20% 41%);
+    --sage-700: hsl(155 22% 35%);
+    --sage-800: hsl(155 22% 27%);
+    --sage-900: hsl(155 22% 20%);
+    --sage-1000: hsl(155 20% 14%);
+    --sage-1100: hsl(155 20% 9%);
+    --sage-1200: hsl(155 20% 6%);
 
-    /* Sage for text on neutral surfaces. --primary is too light for text (3.9:1); this is 4.7:1+ */
-    --text-brand: hsl(155 22% 35%);
+    /* Red — destructive */
+    --red-100: hsl(0 80% 97%);
+    --red-200: hsl(0 80% 94%);
+    --red-300: hsl(0 78% 90%);
+    --red-400: hsl(0 76% 85%);
+    --red-500: hsl(0 70% 80%);
+    --red-600: hsl(0 70% 62%);
+    --red-700: hsl(0 68% 42%);
+    --red-800: hsl(0 64% 36%);
+    --red-900: hsl(0 60% 30%);
+    --red-1000: hsl(0 55% 23%);
+    --red-1100: hsl(0 50% 16%);
+    --red-1200: hsl(0 45% 10%);
 
-    --secondary: hsl(60 8% 94%);
-    --secondary-foreground: hsl(60 4% 20%);
+    /* Salem — success and confirmation. Fill with white text: 600. Text on light: 700. Text on dark: 400-500. */
+    --salem-100: hsl(148 45% 96%);
+    --salem-200: hsl(148 45% 90%);
+    --salem-300: hsl(148 48% 80%);
+    --salem-400: hsl(148 52% 66%);
+    --salem-500: hsl(148 56% 50%);
+    --salem-600: hsl(148 62% 31%);
+    --salem-700: hsl(148 64% 26%);
+    --salem-800: hsl(148 64% 21%);
+    --salem-900: hsl(148 62% 16%);
+    --salem-1000: hsl(148 58% 11%);
+    --salem-1100: hsl(148 52% 8%);
+    --salem-1200: hsl(148 48% 5%);
 
-    --muted: hsl(60 6% 96%);
-    --code: hsl(60 8% 97%);
-    --muted-foreground: hsl(60 3% 42%);
+    /* Amber — warning. Fill with dark text: 500. Text on light: 800. Text on dark: 300-400. */
+    --amber-100: hsl(38 90% 96%);
+    --amber-200: hsl(38 88% 91%);
+    --amber-300: hsl(38 85% 83%);
+    --amber-400: hsl(38 80% 67%);
+    --amber-500: hsl(38 69% 55%);
+    --amber-600: hsl(38 68% 47%);
+    --amber-700: hsl(38 66% 40%);
+    --amber-800: hsl(38 64% 31%);
+    --amber-900: hsl(38 60% 24%);
+    --amber-1000: hsl(38 55% 19%);
+    --amber-1100: hsl(38 50% 13%);
+    --amber-1200: hsl(38 45% 8%);
 
-    --accent: hsl(60 10% 90%);
-    --accent-foreground: hsl(60 4% 20%);
+    /* Blue — reserved for future use */
+    --blue-100: hsl(210 70% 96%);
+    --blue-200: hsl(210 65% 91%);
+    --blue-300: hsl(210 62% 83%);
+    --blue-400: hsl(210 58% 67%);
+    --blue-500: hsl(210 52% 57%);
+    --blue-600: hsl(210 55% 47%);
+    --blue-700: hsl(210 55% 40%);
+    --blue-800: hsl(210 55% 33%);
+    --blue-900: hsl(210 52% 26%);
+    --blue-1000: hsl(210 50% 19%);
+    --blue-1100: hsl(210 48% 13%);
+    --blue-1200: hsl(210 45% 8%);
 
-    --card: hsl(60 14% 99%);
-    --card-foreground: hsl(60 2% 10%);
-    --popover: hsl(60 14% 99%);
-    --popover-foreground: hsl(60 2% 10%);
+    /* Purple — reserved for future use */
+    --purple-100: hsl(280 40% 96%);
+    --purple-200: hsl(280 38% 91%);
+    --purple-300: hsl(280 36% 83%);
+    --purple-400: hsl(280 34% 70%);
+    --purple-500: hsl(280 30% 55%);
+    --purple-600: hsl(280 35% 45%);
+    --purple-700: hsl(280 36% 38%);
+    --purple-800: hsl(280 36% 31%);
+    --purple-900: hsl(280 34% 25%);
+    --purple-1000: hsl(280 32% 18%);
+    --purple-1100: hsl(280 30% 12%);
+    --purple-1200: hsl(280 28% 8%);
 
-    --border: hsl(60 8% 87%);
-    --border-subdued: hsl(60 6% 93%);
-    --border-strong: hsl(60 2% 15%);
-    --input: hsl(60 8% 87%);
-    --ring: hsl(155 20% 41%);
+    --white: hsl(0 0% 100%);
+  }
+
+  :root {
+    --background: var(--neutral-100);
+    --foreground: var(--neutral-1200);
+
+    /* sage-600: 4.6:1 with white text (WCAG AA) */
+    --primary: var(--sage-600);
+    --primary-foreground: var(--white);
+
+    /* Sage for text on neutral surfaces: sage-700 is 4.7:1+ on every surface (WCAG AA) */
+    --text-brand: var(--sage-700);
+
+    --secondary: var(--neutral-300);
+    --secondary-foreground: var(--neutral-800);
+
+    --muted: var(--neutral-200);
+    --code: var(--neutral-200);
+    --muted-foreground: var(--neutral-700);
+
+    --accent: var(--neutral-400);
+    --accent-foreground: var(--neutral-800);
+
+    --card: var(--neutral-100);
+    --card-foreground: var(--neutral-1200);
+    --popover: var(--neutral-100);
+    --popover-foreground: var(--neutral-1200);
+
+    --border: var(--neutral-500);
+    --border-subdued: var(--neutral-300);
+    --border-strong: var(--neutral-900);
+    --input: var(--neutral-500);
+    --ring: var(--sage-600);
 
     --radius: 0.5rem;
 
@@ -155,55 +358,55 @@
     --elevation-5:
       0 12px 16px -8px hsl(var(--shadow-color) / calc(0.14 * var(--shadow-strength))),
       0 32px 56px -12px hsl(var(--shadow-color) / calc(0.20 * var(--shadow-strength)));
-    --destructive: hsl(0 72% 51%);
-    --destructive-foreground: hsl(0 0% 100%);
+    --destructive: var(--red-700);
+    --destructive-foreground: var(--white);
 
-    --chart-1: hsl(155 18% 45%);
-    --chart-2: hsl(38 70% 55%);
-    --chart-3: hsl(210 55% 55%);
-    --chart-4: hsl(280 35% 45%);
-    --chart-5: hsl(60 4% 30%);
+    --chart-1: var(--sage-600);
+    --chart-2: var(--amber-500);
+    --chart-3: var(--blue-500);
+    --chart-4: var(--purple-600);
+    --chart-5: var(--neutral-700);
 
-    --sidebar: hsl(60 8% 97%);
-    --sidebar-foreground: hsl(60 2% 10%);
-    --sidebar-primary: hsl(155 20% 41%);
-    --sidebar-primary-foreground: hsl(0 0% 100%);
-    --sidebar-accent: hsl(60 10% 90%);
-    --sidebar-accent-foreground: hsl(60 4% 20%);
-    --sidebar-border: hsl(60 8% 87%);
-    --sidebar-ring: hsl(155 20% 41%);
+    --sidebar: var(--neutral-200);
+    --sidebar-foreground: var(--neutral-1200);
+    --sidebar-primary: var(--sage-600);
+    --sidebar-primary-foreground: var(--white);
+    --sidebar-accent: var(--neutral-400);
+    --sidebar-accent-foreground: var(--neutral-800);
+    --sidebar-border: var(--neutral-500);
+    --sidebar-ring: var(--sage-600);
   }
 
   .dark {
-    --background: hsl(60 2% 10%);
-    --foreground: hsl(60 14% 99%);
+    --background: var(--neutral-1200);
+    --foreground: var(--neutral-100);
 
-    --primary: hsl(155 18% 62%);
+    --primary: var(--sage-500);
     /* Dark text on the light sage: 7.4:1 (white was 2.4:1) */
-    --primary-foreground: hsl(60 2% 10%);
+    --primary-foreground: var(--neutral-1200);
 
-    --text-brand: hsl(155 18% 62%);
+    --text-brand: var(--sage-500);
 
-    --secondary: hsl(60 4% 16%);
-    --secondary-foreground: hsl(60 6% 90%);
+    --secondary: var(--neutral-900);
+    --secondary-foreground: var(--neutral-400);
 
-    --muted: hsl(60 4% 14%);
-    --code: hsl(60 3% 12%);
-    --muted-foreground: hsl(60 3% 62%);
+    --muted: var(--neutral-1000);
+    --code: var(--neutral-1100);
+    --muted-foreground: var(--neutral-600);
 
-    --accent: hsl(60 4% 18%);
-    --accent-foreground: hsl(60 6% 90%);
+    --accent: var(--neutral-800);
+    --accent-foreground: var(--neutral-400);
 
-    --card: hsl(60 2% 12%);
-    --card-foreground: hsl(60 14% 99%);
-    --popover: hsl(60 2% 12%);
-    --popover-foreground: hsl(60 14% 99%);
+    --card: var(--neutral-1100);
+    --card-foreground: var(--neutral-100);
+    --popover: var(--neutral-1100);
+    --popover-foreground: var(--neutral-100);
 
-    --border: hsl(60 4% 20%);
-    --border-subdued: hsl(60 4% 15%);
-    --border-strong: hsl(60 12% 90%);
-    --input: hsl(60 4% 20%);
-    --ring: hsl(155 18% 62%);
+    --border: var(--neutral-800);
+    --border-subdued: var(--neutral-900);
+    --border-strong: var(--neutral-400);
+    --input: var(--neutral-800);
+    --ring: var(--sage-500);
 
     /* Darker, denser shadows so elevation still reads on dark surfaces.
        The scale is re-declared because a custom property substitutes var()
@@ -229,23 +432,23 @@
       0 12px 16px -8px hsl(var(--shadow-color) / calc(0.14 * var(--shadow-strength))),
       0 32px 56px -12px hsl(var(--shadow-color) / calc(0.20 * var(--shadow-strength)));
 
-    --destructive: hsl(0 62% 40%);
-    --destructive-foreground: hsl(0 0% 100%);
+    --destructive: var(--red-500);
+    --destructive-foreground: var(--neutral-1200);
 
-    --chart-1: hsl(155 18% 62%);
-    --chart-2: hsl(38 65% 55%);
-    --chart-3: hsl(210 50% 60%);
-    --chart-4: hsl(280 30% 55%);
-    --chart-5: hsl(60 4% 55%);
+    --chart-1: var(--sage-500);
+    --chart-2: var(--amber-500);
+    --chart-3: var(--blue-500);
+    --chart-4: var(--purple-500);
+    --chart-5: var(--neutral-600);
 
-    --sidebar: hsl(60 2% 12%);
-    --sidebar-foreground: hsl(60 14% 99%);
-    --sidebar-primary: hsl(155 18% 62%);
-    --sidebar-primary-foreground: hsl(60 2% 10%);
-    --sidebar-accent: hsl(60 4% 18%);
-    --sidebar-accent-foreground: hsl(60 6% 90%);
-    --sidebar-border: hsl(60 4% 20%);
-    --sidebar-ring: hsl(155 18% 62%);
+    --sidebar: var(--neutral-1100);
+    --sidebar-foreground: var(--neutral-100);
+    --sidebar-primary: var(--sage-500);
+    --sidebar-primary-foreground: var(--neutral-1200);
+    --sidebar-accent: var(--neutral-800);
+    --sidebar-accent-foreground: var(--neutral-400);
+    --sidebar-border: var(--neutral-800);
+    --sidebar-ring: var(--sage-500);
   }
 }
 

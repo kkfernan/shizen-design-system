@@ -16,6 +16,11 @@ export type DocPage = {
   examples: DocExample[]
 }
 
+export type AtomicLevel = "atom" | "molecule" | "organism"
+
+/** Every component declares its atomic design level. */
+export type ComponentDocPage = DocPage & { level: AtomicLevel }
+
 const main = (title = "Default"): DocExample => ({ name: "default", title })
 
 export const foundations: DocPage[] = [
@@ -23,10 +28,22 @@ export const foundations: DocPage[] = [
     slug: "colors",
     title: "Colors",
     description:
-      "Semantic color tokens for surfaces, text, borders and charts. Every token has a light and dark value.",
+      "Semantic color tokens for surfaces, text, borders and charts, built on color primitives. Every token has a light and dark value. Use surface-* for backgrounds, for example surface-primary.",
     section: "foundations",
     examples: [
       main("Tokens"),
+      {
+        name: "primitives",
+        title: "Primitives",
+        description:
+          "Raw color ramps from 100 (lightest) to 1200 (darkest). Use them as surface-sage-600 (backgrounds) or text-neutral-700 (text) only when no semantic token fits; components should use the semantic tokens.",
+      },
+      {
+        name: "mapping",
+        title: "Token mapping",
+        description:
+          "Every semantic token points at a primitive. Text and background pairs meet WCAG AA (4.5:1) in light and dark mode.",
+      },
       {
         name: "text",
         title: "Text",
@@ -51,9 +68,10 @@ export const foundations: DocPage[] = [
   },
 ]
 
-export const components: DocPage[] = [
+export const components: ComponentDocPage[] = [
   {
     slug: "accordion",
+    level: "molecule",
     title: "Accordion",
     description:
       "A vertically stacked set of interactive headings that each reveal a section of content.",
@@ -62,6 +80,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "alert",
+    level: "molecule",
     title: "Alert",
     description: "Displays a callout for user attention.",
     section: "components",
@@ -69,6 +88,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "alert-dialog",
+    level: "organism",
     title: "Alert Dialog",
     description:
       "A modal dialog that interrupts the user with important content and expects a response.",
@@ -77,6 +97,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "aspect-ratio",
+    level: "atom",
     title: "Aspect Ratio",
     description: "Displays content within a desired ratio.",
     section: "components",
@@ -84,6 +105,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "attachment",
+    level: "molecule",
     title: "Attachment",
     description: "Displays a file attached to a message or form.",
     section: "components",
@@ -91,6 +113,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "avatar",
+    level: "atom",
     title: "Avatar",
     description: "An image element with a fallback for representing the user.",
     section: "components",
@@ -98,6 +121,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "badge",
+    level: "atom",
     title: "Badge",
     description: "Displays a badge or a component that looks like a badge.",
     section: "components",
@@ -105,6 +129,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "branded-nav-item",
+    level: "atom",
     title: "Branded Nav Item",
     description: "A navigation link with a sage dot that marks the current page.",
     section: "components",
@@ -124,6 +149,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "breadcrumb",
+    level: "molecule",
     title: "Breadcrumb",
     description: "Displays the path to the current resource using a hierarchy of links.",
     section: "components",
@@ -131,6 +157,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "bubble",
+    level: "molecule",
     title: "Bubble",
     description: "A chat bubble for displaying a single message.",
     section: "components",
@@ -138,6 +165,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "button",
+    level: "atom",
     title: "Button",
     description: "Displays a button or a component that looks like a button.",
     section: "components",
@@ -152,6 +180,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "button-group",
+    level: "molecule",
     title: "Button Group",
     description: "Groups related buttons together with consistent styling.",
     section: "components",
@@ -159,6 +188,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "calendar",
+    level: "organism",
     title: "Calendar",
     description: "A date field component that allows users to enter and edit a date.",
     section: "components",
@@ -166,6 +196,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "card",
+    level: "molecule",
     title: "Card",
     description: "Displays a card with header, content, and footer.",
     section: "components",
@@ -173,6 +204,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "carousel",
+    level: "organism",
     title: "Carousel",
     description: "A carousel with motion and swipe built using Embla.",
     section: "components",
@@ -180,6 +212,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "chart",
+    level: "organism",
     title: "Chart",
     description: "Beautiful charts built using Recharts, themed with your chart tokens.",
     section: "components",
@@ -187,6 +220,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "checkbox",
+    level: "atom",
     title: "Checkbox",
     description: "A control that allows the user to toggle between checked and not checked.",
     section: "components",
@@ -194,6 +228,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "collapsible",
+    level: "molecule",
     title: "Collapsible",
     description: "An interactive component which expands and collapses a panel.",
     section: "components",
@@ -201,6 +236,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "combobox",
+    level: "molecule",
     title: "Combobox",
     description: "Autocomplete input and command palette with a list of suggestions.",
     section: "components",
@@ -208,6 +244,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "command",
+    level: "organism",
     title: "Command",
     description: "Fast, composable, unstyled command menu.",
     section: "components",
@@ -215,6 +252,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "context-menu",
+    level: "molecule",
     title: "Context Menu",
     description: "Displays a menu of actions triggered by a right click.",
     section: "components",
@@ -222,6 +260,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "dialog",
+    level: "organism",
     title: "Dialog",
     description: "A window overlaid on the primary window, rendering the content underneath inert.",
     section: "components",
@@ -229,6 +268,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "drawer",
+    level: "organism",
     title: "Drawer",
     description: "A drawer component built on Vaul.",
     section: "components",
@@ -236,6 +276,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "dropdown-menu",
+    level: "molecule",
     title: "Dropdown Menu",
     description: "Displays a menu of actions or functions triggered by a button.",
     section: "components",
@@ -243,6 +284,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "empty",
+    level: "molecule",
     title: "Empty",
     description: "Use the Empty component to display an empty state.",
     section: "components",
@@ -250,6 +292,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "field",
+    level: "molecule",
     title: "Field",
     description: "Combine labels, controls, and help text to compose accessible form fields.",
     section: "components",
@@ -257,6 +300,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "hover-card",
+    level: "molecule",
     title: "Hover Card",
     description: "For sighted users to preview content available behind a link.",
     section: "components",
@@ -264,6 +308,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "icon-bubble",
+    level: "atom",
     title: "Icon Bubble",
     description: "A tinted container that frames an icon, in square or circle shapes.",
     section: "components",
@@ -275,6 +320,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "input",
+    level: "atom",
     title: "Input",
     description: "Displays a form input field or a component that looks like an input field.",
     section: "components",
@@ -286,6 +332,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "input-group",
+    level: "molecule",
     title: "Input Group",
     description: "Add icons, text or buttons to inputs.",
     section: "components",
@@ -293,6 +340,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "input-otp",
+    level: "molecule",
     title: "Input OTP",
     description: "Accessible one-time password component with copy paste functionality.",
     section: "components",
@@ -300,6 +348,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "item",
+    level: "molecule",
     title: "Item",
     description: "A versatile component for displaying content with media, title, description and actions.",
     section: "components",
@@ -307,6 +356,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "kbd",
+    level: "atom",
     title: "Kbd",
     description: "Displays a keyboard key or shortcut.",
     section: "components",
@@ -314,6 +364,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "label",
+    level: "atom",
     title: "Label",
     description: "Renders an accessible label associated with controls.",
     section: "components",
@@ -321,6 +372,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "left-navigation",
+    level: "organism",
     title: "Left Navigation",
     description: "Full-height side navigation with a header, a list of links and footer actions.",
     section: "components",
@@ -335,6 +387,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "menubar",
+    level: "organism",
     title: "Menubar",
     description: "A visually persistent menu common in desktop applications.",
     section: "components",
@@ -342,6 +395,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "message",
+    level: "molecule",
     title: "Message",
     description: "Composes an avatar, header and bubble into a chat message.",
     section: "components",
@@ -349,6 +403,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "native-select",
+    level: "atom",
     title: "Native Select",
     description: "A styled native HTML select element.",
     section: "components",
@@ -356,6 +411,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "navigation-menu",
+    level: "organism",
     title: "Navigation Menu",
     description: "A collection of links for navigating websites.",
     section: "components",
@@ -363,6 +419,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "pagination",
+    level: "molecule",
     title: "Pagination",
     description: "Pagination with page navigation, next and previous links.",
     section: "components",
@@ -370,6 +427,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "popover",
+    level: "molecule",
     title: "Popover",
     description: "Displays rich content in a portal, triggered by a button.",
     section: "components",
@@ -377,6 +435,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "progress",
+    level: "atom",
     title: "Progress",
     description: "Displays an indicator showing the completion progress of a task.",
     section: "components",
@@ -384,6 +443,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "radio-group",
+    level: "molecule",
     title: "Radio Group",
     description: "A set of checkable buttons where no more than one can be checked at a time.",
     section: "components",
@@ -391,6 +451,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "resizable",
+    level: "organism",
     title: "Resizable",
     description: "Accessible resizable panel groups and layouts with keyboard support.",
     section: "components",
@@ -398,6 +459,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "scroll-area",
+    level: "atom",
     title: "Scroll Area",
     description: "Augments native scroll functionality for custom, cross-browser styling.",
     section: "components",
@@ -405,6 +467,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "select",
+    level: "molecule",
     title: "Select",
     description: "Displays a list of options for the user to pick from, triggered by a button.",
     section: "components",
@@ -412,6 +475,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "separator",
+    level: "atom",
     title: "Separator",
     description: "Visually or semantically separates content.",
     section: "components",
@@ -419,6 +483,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "sheet",
+    level: "organism",
     title: "Sheet",
     description: "Extends the Dialog component to display content that complements the main screen.",
     section: "components",
@@ -426,6 +491,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "sidebar",
+    level: "organism",
     title: "Sidebar",
     description: "A composable, themeable and customizable sidebar component.",
     section: "components",
@@ -433,6 +499,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "skeleton",
+    level: "atom",
     title: "Skeleton",
     description: "Use to show a placeholder while content is loading.",
     section: "components",
@@ -440,6 +507,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "slider",
+    level: "atom",
     title: "Slider",
     description: "An input where the user selects a value from within a given range.",
     section: "components",
@@ -447,6 +515,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "sonner",
+    level: "molecule",
     title: "Sonner",
     description: "An opinionated toast component.",
     section: "components",
@@ -454,6 +523,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "spinner",
+    level: "atom",
     title: "Spinner",
     description: "An indicator that can be used to show a loading state.",
     section: "components",
@@ -461,6 +531,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "switch",
+    level: "atom",
     title: "Switch",
     description: "A control that allows the user to toggle between checked and not checked.",
     section: "components",
@@ -468,6 +539,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "table",
+    level: "organism",
     title: "Table",
     description: "A responsive table component.",
     section: "components",
@@ -475,6 +547,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "tabs",
+    level: "molecule",
     title: "Tabs",
     description: "A set of layered sections of content, displayed one at a time.",
     section: "components",
@@ -482,6 +555,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "textarea",
+    level: "atom",
     title: "Textarea",
     description: "Displays a form textarea or a component that looks like a textarea.",
     section: "components",
@@ -489,6 +563,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "toggle",
+    level: "atom",
     title: "Toggle",
     description: "A two-state button that can be either on or off.",
     section: "components",
@@ -496,6 +571,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "toggle-group",
+    level: "molecule",
     title: "Toggle Group",
     description: "A set of two-state buttons that can be toggled on or off.",
     section: "components",
@@ -503,6 +579,7 @@ export const components: DocPage[] = [
   },
   {
     slug: "tooltip",
+    level: "molecule",
     title: "Tooltip",
     description:
       "A popup that displays information related to an element when it receives focus or is hovered.",
@@ -519,12 +596,38 @@ export function docHref(page: DocPage) {
 
 export const gettingStarted = [{ title: "Introduction", href: "/docs" }]
 
+/** Atomic design levels, smallest first. This order drives the sidebar, index and pager. */
+export const atomicLevels: { level: AtomicLevel; title: string; description: string }[] = [
+  {
+    level: "atom",
+    title: "Atoms",
+    description: "The smallest building blocks: single controls and elements that do one job.",
+  },
+  {
+    level: "molecule",
+    title: "Molecules",
+    description: "Small groups of atoms that work together as one unit.",
+  },
+  {
+    level: "organism",
+    title: "Organisms",
+    description: "Larger, self-contained sections of an interface built from atoms and molecules.",
+  },
+]
+
+export const componentGroups = atomicLevels.map((group) => ({
+  ...group,
+  pages: components.filter((p) => p.level === group.level),
+}))
+
 /** Every page in sidebar order, used for prev/next and search. */
 export const allPages: { title: string; href: string; group: string }[] = [
   ...gettingStarted.map((p) => ({ ...p, group: "Getting Started" })),
   ...foundations.map((p) => ({ title: p.title, href: docHref(p), group: "Foundations" })),
   { title: "Components", href: "/docs/components", group: "Components" },
-  ...components.map((p) => ({ title: p.title, href: docHref(p), group: "Components" })),
+  ...componentGroups.flatMap((group) =>
+    group.pages.map((p) => ({ title: p.title, href: docHref(p), group: group.title }))
+  ),
 ]
 
 export function getNeighbours(href: string) {
