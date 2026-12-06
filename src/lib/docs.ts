@@ -42,7 +42,7 @@ export const foundations: DocPage[] = [
         name: "mapping",
         title: "Token mapping",
         description:
-          "Every semantic token points at a primitive. Text and background pairs meet WCAG AA (4.5:1) in light and dark mode.",
+          "Every semantic token points at a primitive. The class is what you write in code; the Figma column is the variable name in Figma. Text and background pairs meet WCAG AA (4.5:1) in light and dark mode.",
       },
       {
         name: "text",
