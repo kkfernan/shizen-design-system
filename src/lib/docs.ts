@@ -66,6 +66,27 @@ export const foundations: DocPage[] = [
     section: "foundations",
     examples: [main("Typefaces"), { name: "headings", title: "Headings" }],
   },
+  {
+    slug: "elevation",
+    title: "Elevation",
+    description:
+      "Six shadow levels, from flat to highest. Each is a contact shadow plus a softer ambient shadow, and dark mode uses stronger shadows so depth still reads.",
+    section: "foundations",
+    examples: [
+      main("Scale"),
+      {
+        name: "values",
+        title: "Values",
+        description:
+          "Retune the whole scale with --shadow-color and --shadow-strength. Figma has matching Elevation variables and Elevation/0 to 5 effect styles.",
+      },
+      {
+        name: "usage",
+        title: "In components",
+        description: "Use shadow-elevation-N, or Tailwind's size names, which map onto the same scale.",
+      },
+    ],
+  },
 ]
 
 export const components: ComponentDocPage[] = [

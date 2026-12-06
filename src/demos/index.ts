@@ -86,8 +86,14 @@ import Demo81 from "./left-navigation/default"
 import Demo82 from "./left-navigation/level-2"
 import Demo83 from "./colors/primitives"
 import Demo84 from "./colors/mapping"
+import Demo85 from "./elevation/default"
+import Demo86 from "./elevation/values"
+import Demo87 from "./elevation/usage"
 
 export const demos: Record<string, ComponentType> = {
+  "elevation/default": Demo85,
+  "elevation/values": Demo86,
+  "elevation/usage": Demo87,
   "colors/primitives": Demo83,
   "colors/mapping": Demo84,
   "left-navigation/default": Demo81,

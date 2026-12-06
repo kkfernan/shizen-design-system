@@ -18,7 +18,7 @@ const links = [
   {
     title: "Foundations",
     href: "/docs/colors",
-    match: (p: string) => ["/docs/colors", "/docs/radius", "/docs/typography"].includes(p),
+    match: (p: string) => ["/docs/colors", "/docs/radius", "/docs/typography", "/docs/elevation"].includes(p),
   },
   {
     title: "Components",
