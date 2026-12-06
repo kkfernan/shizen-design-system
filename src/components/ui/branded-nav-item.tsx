@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 
 /**
  * A navigation link with a sage dot that marks the current page.
- * Figma: ❖ Components / branded-nav-item (State = Idle | Hover | Selected).
+ * Figma: ❖ Components / branded-nav-item (State = Idle | Hover | Selected); label is Body/03-sm/Regular (14px).
  */
 function BrandedNavItem({
   className,
@@ -27,7 +27,7 @@ function BrandedNavItem({
       data-active={isActive}
       aria-current={isActive ? "page" : undefined}
       className={cn(
-        "group/branded-nav-item flex w-full items-center gap-1 rounded-sm text-base leading-6 text-muted-foreground transition-colors outline-none hover:text-brand focus-visible:ring-3 focus-visible:ring-ring/50 data-[active=true]:text-brand",
+        "group/branded-nav-item flex w-full items-center gap-1 rounded-sm text-sm leading-normal text-muted-foreground transition-colors outline-none hover:text-brand focus-visible:ring-3 focus-visible:ring-ring/50 data-[active=true]:text-brand",
         className
       )}
       {...props}
