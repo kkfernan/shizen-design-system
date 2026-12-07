@@ -89,8 +89,18 @@ import Demo84 from "./colors/mapping"
 import Demo85 from "./elevation/default"
 import Demo86 from "./elevation/values"
 import Demo87 from "./elevation/usage"
+import Demo88 from "./typography/weights"
+import Demo89 from "./typography/headings-geist"
+import Demo90 from "./typography/body"
+import Demo91 from "./typography/label-eyebrow"
+import Demo92 from "./typography/scale"
 
 export const demos: Record<string, ComponentType> = {
+  "typography/weights": Demo88,
+  "typography/headings-geist": Demo89,
+  "typography/body": Demo90,
+  "typography/label-eyebrow": Demo91,
+  "typography/scale": Demo92,
   "elevation/default": Demo85,
   "elevation/values": Demo86,
   "elevation/usage": Demo87,

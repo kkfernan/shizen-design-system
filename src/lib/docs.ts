@@ -62,9 +62,38 @@ export const foundations: DocPage[] = [
   {
     slug: "typography",
     title: "Typography",
-    description: "Lora for headings, Geist Sans for body copy and Geist Mono for code.",
+    description:
+      "Every type token in Shizen: Lora for headings, Geist for body and UI, Geist Mono for code. Each text style is one class that matches a Figma text style.",
     section: "foundations",
-    examples: [main("Typefaces"), { name: "headings", title: "Headings" }],
+    examples: [
+      main("Typefaces"),
+      {
+        name: "headings",
+        title: "Headings (Lora)",
+        description: "The default heading face. Sizes show font size / line height in px.",
+      },
+      {
+        name: "weights",
+        title: "Weights and italics",
+        description: "Add a weight and italic to any heading or body class: heading-lora-2xl font-semibold italic.",
+      },
+      {
+        name: "headings-geist",
+        title: "Headings (Geist)",
+        description: "A sans alternative for headings. Light at display sizes, Regular below.",
+      },
+      { name: "body", title: "Body", description: "Running text. Each size comes in Regular, Medium, SemiBold and Bold." },
+      {
+        name: "label-eyebrow",
+        title: "Label, eyebrow, caption and code",
+        description: "Small UI text. Eyebrows are uppercase with wider letter spacing at smaller sizes.",
+      },
+      {
+        name: "scale",
+        title: "Scale tokens",
+        description: "The Figma Typography variables and the matching code classes the text styles are built from.",
+      },
+    ],
   },
   {
     slug: "elevation",
