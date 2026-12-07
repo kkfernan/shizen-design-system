@@ -24,6 +24,7 @@ const mapping: { token: string; className: string; figma: string | null; light: 
   { token: "ring", className: "ring-ring", figma: "ring", light: "sage-600", dark: "sage-500" },
   { token: "destructive", className: "surface-destructive", figma: "surface/destructive", light: "red-700", dark: "red-500" },
   { token: "destructive-foreground", className: "text-destructive-foreground", figma: "destructive-foreground", light: "white", dark: "neutral-1200" },
+  { token: "destructive-subtle", className: "surface-destructive-subtle", figma: "surface/destructive-subtle", light: "red-200", dark: "red-1000" },
   { token: "chart-1", className: "surface-chart-1", figma: "chart-1", light: "sage-600", dark: "sage-500" },
   { token: "chart-2", className: "surface-chart-2", figma: "chart-2", light: "amber-500", dark: "amber-500" },
   { token: "chart-3", className: "surface-chart-3", figma: "chart-3", light: "blue-500", dark: "blue-500" },

@@ -52,7 +52,7 @@ export default function Home() {
             >
               About
             </Link>
-            <Button size="sm" variant="outline" asChild>
+            <Button hierarchy="outline" size="sm" asChild>
               <a href="mailto:kennethfernandez91@gmail.com">Contact</a>
             </Button>
           </nav>
@@ -78,7 +78,7 @@ export default function Home() {
             <Button asChild>
               <a href="#work">View work</a>
             </Button>
-            <Button variant="ghost" asChild>
+            <Button hierarchy="ghost" asChild>
               <a
                 href="https://linkedin.com/in/kennethfernandez"
                 target="_blank"

@@ -149,13 +149,14 @@ function AlertDialogDescription({
 
 function AlertDialogAction({
   className,
+  hierarchy = "primary",
+  size = "md",
   variant = "default",
-  size = "default",
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Action> &
-  Pick<React.ComponentProps<typeof Button>, "variant" | "size">) {
+  Pick<React.ComponentProps<typeof Button>, "hierarchy" | "size" | "variant">) {
   return (
-    <Button variant={variant} size={size} asChild>
+    <Button hierarchy={hierarchy} size={size} variant={variant} asChild>
       <AlertDialogPrimitive.Action
         data-slot="alert-dialog-action"
         className={cn(className)}
@@ -167,13 +168,14 @@ function AlertDialogAction({
 
 function AlertDialogCancel({
   className,
-  variant = "outline",
-  size = "default",
+  hierarchy = "outline",
+  size = "md",
+  variant = "default",
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Cancel> &
-  Pick<React.ComponentProps<typeof Button>, "variant" | "size">) {
+  Pick<React.ComponentProps<typeof Button>, "hierarchy" | "size" | "variant">) {
   return (
-    <Button variant={variant} size={size} asChild>
+    <Button hierarchy={hierarchy} size={size} variant={variant} asChild>
       <AlertDialogPrimitive.Cancel
         data-slot="alert-dialog-cancel"
         className={cn(className)}

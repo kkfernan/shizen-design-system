@@ -38,6 +38,7 @@
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
+  --color-destructive-subtle: var(--destructive-subtle);
   /* Color primitives — raw ramps, 100 (lightest) to 1200 (darkest). Use as bg-sage-600, text-neutral-700 ... */
   --color-neutral-*: initial;
   --color-sage-*: initial;
@@ -360,6 +361,8 @@
       0 32px 56px -12px hsl(var(--shadow-color) / calc(0.20 * var(--shadow-strength)));
     --destructive: var(--red-700);
     --destructive-foreground: var(--white);
+    /* Opaque tint behind destructive text (buttons, badges). red-700 on red-200: 5.4:1 */
+    --destructive-subtle: var(--red-200);
 
     --chart-1: var(--sage-600);
     --chart-2: var(--amber-500);
@@ -434,6 +437,8 @@
 
     --destructive: var(--red-500);
     --destructive-foreground: var(--neutral-1200);
+    /* red-500 on red-1000: 6.8:1 */
+    --destructive-subtle: var(--red-1000);
 
     --chart-1: var(--sage-500);
     --chart-2: var(--amber-500);

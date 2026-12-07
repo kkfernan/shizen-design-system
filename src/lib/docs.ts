@@ -192,10 +192,18 @@ export const components: ComponentDocPage[] = [
     section: "components",
     examples: [
       main(),
-      { name: "variants", title: "Variants" },
-      { name: "sizes", title: "Sizes" },
-      { name: "icon", title: "Icon" },
-      { name: "with-icon", title: "With Icon" },
+      {
+        name: "hierarchy",
+        title: "Hierarchy",
+        description: "Primary, outline, secondary, ghost and destructive. Use one primary button per view.",
+      },
+      { name: "sizes", title: "Sizes", description: "xs, sm, md (default) and lg." },
+      {
+        name: "icon-only",
+        title: "Icon only",
+        description: 'Use variant="icon-only" for a square button with just an icon. Add an aria-label.',
+      },
+      { name: "with-icon", title: "With icon", description: "Put an icon before or after the label." },
       { name: "disabled", title: "Disabled" },
     ],
   },

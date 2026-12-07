@@ -5,7 +5,7 @@ export default function TooltipDemo() {
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <Button variant="outline">Hover me</Button>
+        <Button hierarchy="outline">Hover me</Button>
       </TooltipTrigger>
       <TooltipContent>Add to library</TooltipContent>
     </Tooltip>

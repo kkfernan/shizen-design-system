@@ -17,9 +17,9 @@ import Demo12 from "./button-group/default"
 import Demo13 from "./button-group/vertical"
 import Demo14 from "./button/default"
 import Demo15 from "./button/disabled"
-import Demo16 from "./button/icon"
+import Demo16 from "./button/icon-only"
 import Demo17 from "./button/sizes"
-import Demo18 from "./button/variants"
+import Demo18 from "./button/hierarchy"
 import Demo19 from "./button/with-icon"
 import Demo20 from "./calendar/default"
 import Demo21 from "./card/default"
@@ -118,9 +118,9 @@ export const demos: Record<string, ComponentType> = {
   "button-group/vertical": Demo13,
   "button/default": Demo14,
   "button/disabled": Demo15,
-  "button/icon": Demo16,
+  "button/icon-only": Demo16,
   "button/sizes": Demo17,
-  "button/variants": Demo18,
+  "button/hierarchy": Demo18,
   "button/with-icon": Demo19,
   "calendar/default": Demo20,
   "card/default": Demo21,

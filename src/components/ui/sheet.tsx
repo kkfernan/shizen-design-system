@@ -70,10 +70,8 @@ function SheetContent({
         {children}
         {showCloseButton && (
           <SheetPrimitive.Close data-slot="sheet-close" asChild>
-            <Button
-              variant="ghost"
+            <Button hierarchy="ghost" size="sm" variant="icon-only"
               className="absolute top-3 right-3"
-              size="icon-sm"
             >
               <XIcon
               />

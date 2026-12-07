@@ -4,9 +4,9 @@ import { ButtonGroup } from "@/components/ui/button-group"
 export default function ButtonGroupDemo() {
   return (
     <ButtonGroup>
-      <Button variant="outline">One</Button>
-      <Button variant="outline">Two</Button>
-      <Button variant="outline">Three</Button>
+      <Button hierarchy="outline">One</Button>
+      <Button hierarchy="outline">Two</Button>
+      <Button hierarchy="outline">Three</Button>
     </ButtonGroup>
   )
 }

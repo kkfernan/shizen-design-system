@@ -173,8 +173,9 @@ function CarouselItem({ className, ...props }: React.ComponentProps<"div">) {
 
 function CarouselPrevious({
   className,
-  variant = "outline",
-  size = "icon-sm",
+  hierarchy = "outline",
+  variant = "icon-only",
+  size = "sm",
   ...props
 }: React.ComponentProps<typeof Button>) {
   const { orientation, scrollPrev, canScrollPrev } = useCarousel()
@@ -182,6 +183,7 @@ function CarouselPrevious({
   return (
     <Button
       data-slot="carousel-previous"
+      hierarchy={hierarchy}
       variant={variant}
       size={size}
       className={cn(
@@ -203,8 +205,9 @@ function CarouselPrevious({
 
 function CarouselNext({
   className,
-  variant = "outline",
-  size = "icon-sm",
+  hierarchy = "outline",
+  variant = "icon-only",
+  size = "sm",
   ...props
 }: React.ComponentProps<typeof Button>) {
   const { orientation, scrollNext, canScrollNext } = useCarousel()
@@ -212,6 +215,7 @@ function CarouselNext({
   return (
     <Button
       data-slot="carousel-next"
+      hierarchy={hierarchy}
       variant={variant}
       size={size}
       className={cn(

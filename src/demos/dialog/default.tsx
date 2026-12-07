@@ -13,7 +13,7 @@ export default function DialogDemo() {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="outline">Open Dialog</Button>
+        <Button hierarchy="outline">Open Dialog</Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
@@ -21,7 +21,7 @@ export default function DialogDemo() {
           <DialogDescription>Make changes to your profile here.</DialogDescription>
         </DialogHeader>
         <DialogFooter>
-          <Button variant="outline">Cancel</Button>
+          <Button hierarchy="outline">Cancel</Button>
           <Button>Save changes</Button>
         </DialogFooter>
       </DialogContent>

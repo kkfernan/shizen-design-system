@@ -6,8 +6,7 @@ import { Button } from "@/components/ui/button"
 
 export default function SonnerDemo() {
   return (
-    <Button
-      variant="outline"
+    <Button hierarchy="outline"
       onClick={() =>
         toast("Event created", {
           description: "Sunday, July 5 at 4:00 PM",

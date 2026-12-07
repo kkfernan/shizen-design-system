@@ -21,7 +21,7 @@ export default function EmptyDemo() {
         <EmptyDescription>Try adjusting your filters.</EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <Button size="sm" variant="outline">
+        <Button hierarchy="outline" size="sm">
           Reset filters
         </Button>
       </EmptyContent>

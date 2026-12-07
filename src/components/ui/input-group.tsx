@@ -86,16 +86,16 @@ const inputGroupButtonVariants = cva(
 function InputGroupButton({
   className,
   type = "button",
-  variant = "ghost",
+  hierarchy = "ghost",
   size = "xs",
   ...props
-}: Omit<React.ComponentProps<typeof Button>, "size"> &
+}: Omit<React.ComponentProps<typeof Button>, "size" | "variant"> &
   VariantProps<typeof inputGroupButtonVariants>) {
   return (
     <Button
       type={type}
       data-size={size}
-      variant={variant}
+      hierarchy={hierarchy}
       className={cn(inputGroupButtonVariants({ size }), className)}
       {...props}
     />

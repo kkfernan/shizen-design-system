@@ -23,7 +23,7 @@ export default function ItemDemo() {
           <ItemDescription>jane@example.com</ItemDescription>
         </ItemContent>
         <ItemActions>
-          <Button size="icon-sm" variant="ghost" aria-label="More">
+          <Button hierarchy="ghost" size="sm" variant="icon-only" aria-label="More">
             <Ellipsis />
           </Button>
         </ItemActions>

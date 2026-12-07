@@ -11,7 +11,7 @@ export default function CollapsibleDemo() {
   return (
     <Collapsible open={open} onOpenChange={setOpen} className="w-full max-w-sm">
       <CollapsibleTrigger asChild>
-        <Button variant="outline" size="sm">
+        <Button hierarchy="outline" size="sm">
           {open ? "Hide" : "Show"} details
         </Button>
       </CollapsibleTrigger>

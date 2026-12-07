@@ -12,7 +12,7 @@ export default function PopoverDemo() {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button variant="outline">Open Popover</Button>
+        <Button hierarchy="outline">Open Popover</Button>
       </PopoverTrigger>
       <PopoverContent>
         <PopoverHeader>

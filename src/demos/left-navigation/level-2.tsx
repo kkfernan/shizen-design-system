@@ -44,13 +44,13 @@ export default function LeftNavigationLevel2Demo() {
           ))}
         </LeftNavigationList>
         <LeftNavigationFooter>
-          <Button variant="ghost" size="icon-sm" aria-label="Email">
+          <Button hierarchy="ghost" size="sm" variant="icon-only" aria-label="Email">
             <Mail />
           </Button>
-          <Button variant="ghost" size="icon-sm" aria-label="Settings">
+          <Button hierarchy="ghost" size="sm" variant="icon-only" aria-label="Settings">
             <Settings />
           </Button>
-          <Button variant="ghost" size="icon-sm" aria-label="Sound">
+          <Button hierarchy="ghost" size="sm" variant="icon-only" aria-label="Sound">
             <Volume2 />
           </Button>
         </LeftNavigationFooter>

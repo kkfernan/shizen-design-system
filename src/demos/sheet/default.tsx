@@ -13,7 +13,7 @@ export default function SheetDemo() {
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <Button variant="outline">Open Sheet</Button>
+        <Button hierarchy="outline">Open Sheet</Button>
       </SheetTrigger>
       <SheetContent side="right">
         <SheetHeader>

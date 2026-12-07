@@ -16,9 +16,7 @@ export function CopyButton({ value, className }: { value: string; className?: st
   }, [copied])
 
   return (
-    <Button
-      variant="ghost"
-      size="icon-xs"
+    <Button hierarchy="ghost" size="xs" variant="icon-only"
       aria-label={copied ? "Copied" : "Copy code"}
       className={cn("text-muted-foreground hover:text-foreground", className)}
       onClick={() => {

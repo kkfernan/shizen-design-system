@@ -55,7 +55,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-14 max-w-screen-2xl items-center gap-2 px-4 md:px-6">
         <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
           <SheetTrigger asChild>
-            <Button variant="ghost" size="icon-sm" className="lg:hidden" aria-label="Open menu">
+            <Button hierarchy="ghost" size="sm" variant="icon-only" className="lg:hidden" aria-label="Open menu">
               <Menu />
             </Button>
           </SheetTrigger>
@@ -89,7 +89,7 @@ export function SiteHeader() {
         <div className="ml-auto flex items-center gap-2">
           <CommandMenu />
           <Separator orientation="vertical" className="mx-1 h-4!" />
-          <Button variant="ghost" size="icon-sm" asChild>
+          <Button hierarchy="ghost" size="sm" variant="icon-only" asChild>
             <a
               href="https://github.com/kkfernan/shizen-design-system"
               target="_blank"

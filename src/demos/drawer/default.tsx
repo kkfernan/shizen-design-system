@@ -14,7 +14,7 @@ export default function DrawerDemo() {
   return (
     <Drawer>
       <DrawerTrigger asChild>
-        <Button variant="outline">Open Drawer</Button>
+        <Button hierarchy="outline">Open Drawer</Button>
       </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
@@ -24,7 +24,7 @@ export default function DrawerDemo() {
         <DrawerFooter>
           <Button>Submit</Button>
           <DrawerClose asChild>
-            <Button variant="outline">Cancel</Button>
+            <Button hierarchy="outline">Cancel</Button>
           </DrawerClose>
         </DrawerFooter>
       </DrawerContent>

@@ -143,14 +143,16 @@ function AttachmentActions({
 
 function AttachmentAction({
   className,
-  variant,
-  size = "icon-xs",
+  hierarchy,
+  variant = "icon-only",
+  size = "xs",
   ...props
 }: React.ComponentProps<typeof Button>) {
   return (
     <Button
       data-slot="attachment-action"
-      variant={variant ?? "ghost"}
+      hierarchy={hierarchy ?? "ghost"}
+      variant={variant}
       size={size}
       className={cn(className)}
       {...props}

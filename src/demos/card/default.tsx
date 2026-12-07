@@ -16,7 +16,7 @@ export default function CardDemo() {
         <CardTitle>Card Title</CardTitle>
         <CardDescription>Card description goes here.</CardDescription>
         <CardAction>
-          <Button size="sm" variant="outline">
+          <Button hierarchy="outline" size="sm">
             Action
           </Button>
         </CardAction>

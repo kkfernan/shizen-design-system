@@ -42,14 +42,14 @@ export function CodePanel({
       />
       {collapsible && !expanded && (
         <div className="absolute inset-x-0 bottom-0 flex h-24 items-end justify-center bg-gradient-to-b from-transparent to-code pb-4">
-          <Button size="sm" variant="secondary" onClick={() => setExpanded(true)}>
+          <Button hierarchy="secondary" size="sm" onClick={() => setExpanded(true)}>
             View Code
           </Button>
         </div>
       )}
       {collapsible && expanded && (
         <div className="flex justify-center border-t py-2">
-          <Button size="xs" variant="ghost" onClick={() => setExpanded(false)}>
+          <Button hierarchy="ghost" size="xs" onClick={() => setExpanded(false)}>
             Collapse
           </Button>
         </div>
