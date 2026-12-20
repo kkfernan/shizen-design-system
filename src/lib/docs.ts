@@ -402,6 +402,7 @@ export const components: ComponentDocPage[] = [
       main(),
       { name: "sizes", title: "Sizes", description: "Four sizes: lg, md, sm and xs." },
       { name: "circle", title: "Circle", description: 'Use shape="circle" for a fully rounded bubble.' },
+      { name: "transparent", title: "Transparent", description: 'Use background="transparent" to drop the fill and keep the icon sizing.' },
     ],
   },
   {

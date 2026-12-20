@@ -44,6 +44,7 @@ import Demo36 from "./hover-card/default"
 import Demo37 from "./icon-bubble/circle"
 import Demo38 from "./icon-bubble/default"
 import Demo39 from "./icon-bubble/sizes"
+import DemoIconBubbleTransparent from "./icon-bubble/transparent"
 import Demo40 from "./input-group/default"
 import Demo41 from "./input-otp/default"
 import Demo42 from "./input/default"
@@ -163,6 +164,7 @@ export const demos: Record<string, ComponentType> = {
   "icon-bubble/circle": Demo37,
   "icon-bubble/default": Demo38,
   "icon-bubble/sizes": Demo39,
+  "icon-bubble/transparent": DemoIconBubbleTransparent,
   "input-group/default": Demo40,
   "input-otp/default": Demo41,
   "input/default": Demo42,
