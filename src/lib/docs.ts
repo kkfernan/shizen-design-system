@@ -258,7 +258,15 @@ export const components: ComponentDocPage[] = [
     title: "Card",
     description: "Displays a card with header, content, and footer.",
     section: "components",
-    examples: [main()],
+    examples: [
+      main(),
+      {
+        name: "interactive",
+        title: "Interactive",
+        description:
+          "Set interactive and render the card as a link with asChild to make the whole card clickable, with hover and focus states. Do not put buttons or links inside it.",
+      },
+    ],
   },
   {
     slug: "carousel",

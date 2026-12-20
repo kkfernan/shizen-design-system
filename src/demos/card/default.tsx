@@ -22,10 +22,10 @@ export default function CardDemo() {
         </p>
       </CardContent>
       <CardFooter>
-        <Button size="sm">Save note</Button>
         <Button hierarchy="outline" size="sm">
           View
         </Button>
+        <Button size="sm">Save note</Button>
       </CardFooter>
     </Card>
   )

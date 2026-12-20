@@ -47,6 +47,7 @@ import Demo42 from "./input/default"
 import Demo43 from "./input/disabled"
 import Demo44 from "./input/with-label"
 import DemoSelectHintError from "./select/with-hint-and-error"
+import DemoCardInteractive from "./card/interactive"
 import DemoInputHintError from "./input/with-hint-and-error"
 import Demo45 from "./item/default"
 import Demo46 from "./kbd/default"
@@ -161,6 +162,7 @@ export const demos: Record<string, ComponentType> = {
   "input/disabled": Demo43,
   "input/with-label": Demo44,
   "input/with-hint-and-error": DemoInputHintError,
+  "card/interactive": DemoCardInteractive,
   "select/with-hint-and-error": DemoSelectHintError,
   "item/default": Demo45,
   "kbd/default": Demo46,
