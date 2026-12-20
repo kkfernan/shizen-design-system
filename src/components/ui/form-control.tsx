@@ -13,6 +13,8 @@ type FormControlProps = {
   id?: string
   disabled?: boolean
   className?: string
+  /** vertical: label above the control (Input, Textarea, Select). horizontal: control first, text beside it (Checkbox). */
+  orientation?: "vertical" | "horizontal"
 }
 
 type ControlA11yProps = {
@@ -22,8 +24,8 @@ type ControlA11yProps = {
 }
 
 /**
- * Shared label / hint / error frame for text controls (Input, Textarea).
- * Figma: ❖ Input, ❖ Textarea. Show label / Show hint text / Show error text
+ * Shared label / hint / error frame for form controls (Input, Textarea, Select, Checkbox).
+ * Figma: ❖ Input, ❖ Textarea, ❖ Select, ❖ Checkbox. Show label / Show hint text / Show error text
  * map to the label, hint and error props. An error replaces the hint. With
  * none of them set, the control renders bare, exactly like shadcn's.
  */
@@ -34,6 +36,7 @@ function FormControl({
   id,
   disabled,
   className,
+  orientation = "vertical",
   render,
 }: FormControlProps & {
   render: (a11y: ControlA11yProps) => React.ReactNode
@@ -54,33 +57,55 @@ function FormControl({
 
   if (!label && !hint && !error) return render(a11y)
 
+  const labelEl = label ? <Label htmlFor={controlId}>{label}</Label> : null
+  const hintEl = showHint ? (
+    <p
+      id={hintId}
+      data-slot="form-control-hint"
+      className="text-sm ink-muted-foreground group-data-[disabled=true]:opacity-50"
+    >
+      {hint}
+    </p>
+  ) : null
+  const errorEl = error ? (
+    <p
+      id={errorId}
+      data-slot="form-control-error"
+      role="alert"
+      className="text-sm ink-destructive group-data-[disabled=true]:opacity-50"
+    >
+      {error}
+    </p>
+  ) : null
+
+  if (orientation === "horizontal") {
+    return (
+      <div
+        data-slot="form-control"
+        data-orientation="horizontal"
+        data-disabled={disabled || undefined}
+        className={cn("group flex w-full items-start gap-2", className)}
+      >
+        {render(a11y)}
+        <div className="flex flex-col gap-1">
+          {labelEl}
+          {hintEl}
+          {errorEl}
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div
       data-slot="form-control"
       data-disabled={disabled || undefined}
       className={cn("group flex w-full flex-col gap-2", className)}
     >
-      {label ? <Label htmlFor={controlId}>{label}</Label> : null}
+      {labelEl}
       {render(a11y)}
-      {showHint ? (
-        <p
-          id={hintId}
-          data-slot="form-control-hint"
-          className="text-sm ink-muted-foreground group-data-[disabled=true]:opacity-50"
-        >
-          {hint}
-        </p>
-      ) : null}
-      {error ? (
-        <p
-          id={errorId}
-          data-slot="form-control-error"
-          role="alert"
-          className="text-sm ink-destructive group-data-[disabled=true]:opacity-50"
-        >
-          {error}
-        </p>
-      ) : null}
+      {hintEl}
+      {errorEl}
     </div>
   )
 }

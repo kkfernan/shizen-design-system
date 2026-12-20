@@ -290,7 +290,21 @@ export const components: ComponentDocPage[] = [
     title: "Checkbox",
     description: "A control that allows the user to toggle between checked and not checked.",
     section: "components",
-    examples: [main(), { name: "disabled", title: "Disabled" }],
+    examples: [
+      main(),
+      { name: "disabled", title: "Disabled" },
+      {
+        name: "indeterminate",
+        title: "Indeterminate",
+        description: "Pass checked=\"indeterminate\" for a parent checkbox when only some of its children are selected.",
+      },
+      {
+        name: "with-hint-and-error",
+        title: "Label, hint and error",
+        description:
+          "Pass label, hint and error to get the full field. error replaces the hint and also sets aria-invalid and the invalid styling.",
+      },
+    ],
   },
   {
     slug: "collapsible",

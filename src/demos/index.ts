@@ -27,6 +27,8 @@ import Demo22 from "./carousel/default"
 import Demo23 from "./chart/default"
 import Demo24 from "./checkbox/default"
 import Demo25 from "./checkbox/disabled"
+import DemoCheckboxHintError from "./checkbox/with-hint-and-error"
+import DemoCheckboxIndeterminate from "./checkbox/indeterminate"
 import Demo26 from "./collapsible/default"
 import Demo27 from "./colors/default"
 import Demo28 from "./combobox/default"
@@ -143,6 +145,8 @@ export const demos: Record<string, ComponentType> = {
   "chart/default": Demo23,
   "checkbox/default": Demo24,
   "checkbox/disabled": Demo25,
+  "checkbox/with-hint-and-error": DemoCheckboxHintError,
+  "checkbox/indeterminate": DemoCheckboxIndeterminate,
   "collapsible/default": Demo26,
   "colors/default": Demo27,
   "combobox/default": Demo28,
