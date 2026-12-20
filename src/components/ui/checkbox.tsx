@@ -16,6 +16,7 @@ const cardClasses =
  * Checked (Unchecked, Checked, Indeterminate)   -> checked: false, true, "indeterminate"
  * State (Default, Focus, Disabled, Invalid)     -> native :focus, disabled, aria-invalid
  * Variant (Default, Card)                       -> variant: "card" makes the whole card the click target
+ * Show icon + Icon (Card only)                 -> icon: any icon, shown between the box and the text
  * Show label + Label                            -> label
  * Show hint text + Hint text                    -> hint
  * Show error text + Error text (Invalid state)  -> error: replaces the hint and sets aria-invalid
@@ -24,6 +25,7 @@ const cardClasses =
 function Checkbox({
   className,
   variant = "default",
+  icon,
   label,
   hint,
   error,
@@ -32,11 +34,14 @@ function Checkbox({
 }: React.ComponentProps<typeof CheckboxPrimitive.Root> &
   Pick<FormControlProps, "label" | "hint" | "error"> & {
     variant?: "default" | "card"
+    /** Card variant only. */
+    icon?: React.ReactNode
   }) {
   return (
     <FormControl
       orientation="horizontal"
       className={variant === "card" ? cardClasses : undefined}
+      icon={variant === "card" ? icon : undefined}
       label={label}
       hint={hint}
       error={error}

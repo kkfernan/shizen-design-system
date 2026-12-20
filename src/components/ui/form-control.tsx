@@ -15,6 +15,8 @@ type FormControlProps = {
   className?: string
   /** vertical: label above the control (Input, Textarea, Select). horizontal: control first, text beside it (Checkbox). */
   orientation?: "vertical" | "horizontal"
+  /** horizontal only: an icon shown between the control and the text. */
+  icon?: React.ReactNode
 }
 
 type ControlA11yProps = {
@@ -37,6 +39,7 @@ function FormControl({
   disabled,
   className,
   orientation = "vertical",
+  icon,
   render,
 }: FormControlProps & {
   render: (a11y: ControlA11yProps) => React.ReactNode
@@ -88,6 +91,14 @@ function FormControl({
         className={cn("group flex w-full items-start gap-2", className)}
       >
         {render(a11y)}
+        {icon ? (
+          <span
+            data-slot="form-control-icon"
+            className="ink-muted-foreground [&>svg]:size-5"
+          >
+            {icon}
+          </span>
+        ) : null}
         <div className="flex flex-col gap-1">
           {labelEl}
           {hintEl}
