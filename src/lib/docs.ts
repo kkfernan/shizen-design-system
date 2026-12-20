@@ -631,7 +631,14 @@ export const components: ComponentDocPage[] = [
     title: "Tabs",
     description: "A set of layered sections of content, displayed one at a time.",
     section: "components",
-    examples: [main()],
+    examples: [
+      main(),
+      {
+        name: "line",
+        title: "Line",
+        description: "Pass variant=\"line\" to TabsList for an underline instead of a pill.",
+      },
+    ],
   },
   {
     slug: "textarea",

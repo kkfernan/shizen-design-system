@@ -2,20 +2,20 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 export default function TabsDemo() {
   return (
-    <Tabs defaultValue="account" className="w-full max-w-sm">
+    <Tabs defaultValue="seeds" className="w-full max-w-sm">
       <TabsList>
-        <TabsTrigger value="account">Account</TabsTrigger>
-        <TabsTrigger value="password">Password</TabsTrigger>
-        <TabsTrigger value="settings">Settings</TabsTrigger>
+        <TabsTrigger value="seeds">Seeds</TabsTrigger>
+        <TabsTrigger value="seedlings">Seedlings</TabsTrigger>
+        <TabsTrigger value="harvest">Harvest</TabsTrigger>
       </TabsList>
-      <TabsContent value="account" className="text-sm text-muted-foreground">
-        Account settings go here.
+      <TabsContent value="seeds" className="text-sm text-muted-foreground">
+        Sort your packets by season and keep them somewhere cool and dry.
       </TabsContent>
-      <TabsContent value="password" className="text-sm text-muted-foreground">
-        Password settings go here.
+      <TabsContent value="seedlings" className="text-sm text-muted-foreground">
+        Water gently each morning and give them a bright windowsill.
       </TabsContent>
-      <TabsContent value="settings" className="text-sm text-muted-foreground">
-        General settings go here.
+      <TabsContent value="harvest" className="text-sm text-muted-foreground">
+        Pick herbs early, while the leaves are still soft and fragrant.
       </TabsContent>
     </Tabs>
   )
