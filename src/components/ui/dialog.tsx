@@ -52,6 +52,7 @@ function DialogOverlay({
  * Show close button            -> showCloseButton (the X uses muted-foreground)
  * Show body                    -> content between DialogHeader and DialogFooter
  * Show footer                  -> render a DialogFooter (calls to action live here)
+ * Show description            -> render a DialogDescription (optional)
  * Title, Description           -> DialogTitle, DialogDescription
  * The footer has no fill or border and its buttons sit on the right, primary last.
  */
