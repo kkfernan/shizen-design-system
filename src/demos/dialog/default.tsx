@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -23,7 +24,9 @@ export default function DialogDemo() {
             Pick a name you will see on every seed packet.
           </DialogDescription>
         </DialogHeader>
-        <Input label="Garden name" placeholder="Moss & Fern" />
+        <DialogBody>
+          <Input label="Garden name" placeholder="Moss & Fern" />
+        </DialogBody>
         <DialogFooter>
           <Button hierarchy="outline">Cancel</Button>
           <Button>Save name</Button>
