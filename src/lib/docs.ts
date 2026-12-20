@@ -308,7 +308,7 @@ export const components: ComponentDocPage[] = [
         name: "card",
         title: "Card",
         description:
-          "Set variant=\"card\" to wrap the checkbox in a card where a click anywhere toggles it. Give it a label; the card uses the label as its click target. Pass icon to show an icon beside the box.",
+          "Set variant=\"card\" to wrap the checkbox in a card where a click anywhere toggles it. Give it a label; the card uses the label as its click target. Pass icon to show an icon on the right.",
       },
     ],
   },

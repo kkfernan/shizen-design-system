@@ -16,7 +16,7 @@ const cardClasses =
  * Checked (Unchecked, Checked, Indeterminate)   -> checked: false, true, "indeterminate"
  * State (Default, Focus, Disabled, Invalid)     -> native :focus, disabled, aria-invalid
  * Variant (Default, Card)                       -> variant: "card" makes the whole card the click target
- * Show icon + Icon (Card only)                 -> icon: any icon, shown between the box and the text
+ * Show icon + Icon (Card only)                 -> icon: any icon, shown on the right
  * Show label + Label                            -> label
  * Show hint text + Hint text                    -> hint
  * Show error text + Error text (Invalid state)  -> error: replaces the hint and sets aria-invalid
