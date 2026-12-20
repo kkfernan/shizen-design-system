@@ -47,6 +47,10 @@
   --color-blue-*: initial;
   --color-purple-*: initial;
   --color-salem-*: initial;
+  --color-orange-*: initial;
+  --color-yellow-*: initial;
+  --color-teal-*: initial;
+  --color-pink-*: initial;
   --color-neutral-100: var(--neutral-100);
   --color-neutral-200: var(--neutral-200);
   --color-neutral-300: var(--neutral-300);
@@ -131,6 +135,54 @@
   --color-salem-1000: var(--salem-1000);
   --color-salem-1100: var(--salem-1100);
   --color-salem-1200: var(--salem-1200);
+  --color-orange-100: var(--orange-100);
+  --color-orange-200: var(--orange-200);
+  --color-orange-300: var(--orange-300);
+  --color-orange-400: var(--orange-400);
+  --color-orange-500: var(--orange-500);
+  --color-orange-600: var(--orange-600);
+  --color-orange-700: var(--orange-700);
+  --color-orange-800: var(--orange-800);
+  --color-orange-900: var(--orange-900);
+  --color-orange-1000: var(--orange-1000);
+  --color-orange-1100: var(--orange-1100);
+  --color-orange-1200: var(--orange-1200);
+  --color-yellow-100: var(--yellow-100);
+  --color-yellow-200: var(--yellow-200);
+  --color-yellow-300: var(--yellow-300);
+  --color-yellow-400: var(--yellow-400);
+  --color-yellow-500: var(--yellow-500);
+  --color-yellow-600: var(--yellow-600);
+  --color-yellow-700: var(--yellow-700);
+  --color-yellow-800: var(--yellow-800);
+  --color-yellow-900: var(--yellow-900);
+  --color-yellow-1000: var(--yellow-1000);
+  --color-yellow-1100: var(--yellow-1100);
+  --color-yellow-1200: var(--yellow-1200);
+  --color-teal-100: var(--teal-100);
+  --color-teal-200: var(--teal-200);
+  --color-teal-300: var(--teal-300);
+  --color-teal-400: var(--teal-400);
+  --color-teal-500: var(--teal-500);
+  --color-teal-600: var(--teal-600);
+  --color-teal-700: var(--teal-700);
+  --color-teal-800: var(--teal-800);
+  --color-teal-900: var(--teal-900);
+  --color-teal-1000: var(--teal-1000);
+  --color-teal-1100: var(--teal-1100);
+  --color-teal-1200: var(--teal-1200);
+  --color-pink-100: var(--pink-100);
+  --color-pink-200: var(--pink-200);
+  --color-pink-300: var(--pink-300);
+  --color-pink-400: var(--pink-400);
+  --color-pink-500: var(--pink-500);
+  --color-pink-600: var(--pink-600);
+  --color-pink-700: var(--pink-700);
+  --color-pink-800: var(--pink-800);
+  --color-pink-900: var(--pink-900);
+  --color-pink-1000: var(--pink-1000);
+  --color-pink-1100: var(--pink-1100);
+  --color-pink-1200: var(--pink-1200);
   /* Sage text that meets WCAG AA (4.5:1) on every surface — use as text-brand */
   --color-brand: var(--text-brand);
   --color-popover-foreground: var(--popover-foreground);
@@ -484,6 +536,62 @@
     --purple-1000: hsl(280 32% 18%);
     --purple-1100: hsl(280 30% 12%);
     --purple-1200: hsl(280 28% 8%);
+
+    /* Orange — accent and highlights. Fill with white text: 600. Text on light surfaces: 600. Text on dark surfaces: 400 or 500. */
+    --orange-100: hsl(24 80% 96%);
+    --orange-200: hsl(24 78% 91%);
+    --orange-300: hsl(24 74% 83%);
+    --orange-400: hsl(22 70% 68%);
+    --orange-500: hsl(20 64% 56%);
+    --orange-600: hsl(18 64% 45%);
+    --orange-700: hsl(16 62% 40%);
+    --orange-800: hsl(16 60% 32%);
+    --orange-900: hsl(16 56% 25%);
+    --orange-1000: hsl(16 52% 19%);
+    --orange-1100: hsl(16 48% 13%);
+    --orange-1200: hsl(16 44% 8%);
+
+    /* Yellow — attention and highlights. Fill with dark text: 500. Text on light surfaces: 800. Text on dark surfaces: 400 or 500. */
+    --yellow-100: hsl(50 90% 95%);
+    --yellow-200: hsl(50 88% 89%);
+    --yellow-300: hsl(49 86% 79%);
+    --yellow-400: hsl(47 82% 63%);
+    --yellow-500: hsl(46 78% 51%);
+    --yellow-600: hsl(44 80% 42%);
+    --yellow-700: hsl(42 84% 32%);
+    --yellow-800: hsl(40 76% 28%);
+    --yellow-900: hsl(40 70% 22%);
+    --yellow-1000: hsl(40 62% 17%);
+    --yellow-1100: hsl(40 55% 12%);
+    --yellow-1200: hsl(40 50% 8%);
+
+    /* Teal — informational accent. Fill with white text: 600. Text on light surfaces: 600. Text on dark surfaces: 400 or 500. */
+    --teal-100: hsl(175 40% 95%);
+    --teal-200: hsl(175 40% 89%);
+    --teal-300: hsl(175 38% 78%);
+    --teal-400: hsl(175 38% 60%);
+    --teal-500: hsl(175 42% 44%);
+    --teal-600: hsl(175 52% 33%);
+    --teal-700: hsl(175 56% 27%);
+    --teal-800: hsl(175 56% 22%);
+    --teal-900: hsl(175 54% 17%);
+    --teal-1000: hsl(175 50% 13%);
+    --teal-1100: hsl(175 46% 9%);
+    --teal-1200: hsl(175 42% 6%);
+
+    /* Pink — decorative accent. Fill with white text: 600. Text on light surfaces: 600. Text on dark surfaces: 400 or 500. */
+    --pink-100: hsl(335 70% 96%);
+    --pink-200: hsl(335 68% 92%);
+    --pink-300: hsl(335 64% 85%);
+    --pink-400: hsl(335 58% 74%);
+    --pink-500: hsl(335 52% 62%);
+    --pink-600: hsl(335 50% 50%);
+    --pink-700: hsl(335 52% 42%);
+    --pink-800: hsl(335 52% 34%);
+    --pink-900: hsl(335 50% 27%);
+    --pink-1000: hsl(335 46% 20%);
+    --pink-1100: hsl(335 42% 14%);
+    --pink-1200: hsl(335 38% 9%);
 
     --white: hsl(0 0% 100%);
   }
