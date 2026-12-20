@@ -8,7 +8,7 @@ import { FormControl, type FormControlProps } from "@/components/ui/form-control
  * State (Default, Focus, Filled, Disabled, Invalid) -> native :focus, value, disabled, aria-invalid
  * Show label + Label                                -> label
  * Show hint text + Hint text                        -> hint
- * Show error text + Error text                      -> error (also sets aria-invalid)
+ * Show error text + Error text (Invalid state)      -> error: replaces the hint and sets aria-invalid
  * Placeholder                                       -> placeholder
  */
 function Input({

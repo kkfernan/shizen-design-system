@@ -6,9 +6,9 @@ import { Label } from "@/components/ui/label"
 type FormControlProps = {
   /** Text shown above the control. */
   label?: React.ReactNode
-  /** Helper text shown below the control. */
+  /** Helper text shown below the control. Hidden while an error is shown. */
   hint?: React.ReactNode
-  /** Error message shown below the control. Also marks the control invalid. */
+  /** Error message shown below the control in place of the hint. Also marks the control invalid. */
   error?: React.ReactNode
   id?: string
   disabled?: boolean
@@ -24,8 +24,8 @@ type ControlA11yProps = {
 /**
  * Shared label / hint / error frame for text controls (Input, Textarea).
  * Figma: ❖ Input, ❖ Textarea. Show label / Show hint text / Show error text
- * map to the label, hint and error props. With none of them set, the control
- * renders bare, exactly like shadcn's.
+ * map to the label, hint and error props. An error replaces the hint. With
+ * none of them set, the control renders bare, exactly like shadcn's.
  */
 function FormControl({
   label,
@@ -40,6 +40,7 @@ function FormControl({
 }) {
   const autoId = React.useId()
   const controlId = id ?? autoId
+  const showHint = Boolean(hint) && !error
   const hintId = `${controlId}-hint`
   const errorId = `${controlId}-error`
 
@@ -47,7 +48,7 @@ function FormControl({
     id: controlId,
     "aria-invalid": error ? true : undefined,
     "aria-describedby":
-      [hint ? hintId : null, error ? errorId : null].filter(Boolean).join(" ") ||
+      [showHint ? hintId : null, error ? errorId : null].filter(Boolean).join(" ") ||
       undefined,
   }
 
@@ -61,7 +62,7 @@ function FormControl({
     >
       {label ? <Label htmlFor={controlId}>{label}</Label> : null}
       {render(a11y)}
-      {hint ? (
+      {showHint ? (
         <p
           id={hintId}
           data-slot="form-control-hint"
