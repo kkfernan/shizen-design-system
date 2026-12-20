@@ -50,7 +50,7 @@
   --color-orange-*: initial;
   --color-yellow-*: initial;
   --color-teal-*: initial;
-  --color-pink-*: initial;
+  --color-sakura-*: initial;
   --color-neutral-100: var(--neutral-100);
   --color-neutral-200: var(--neutral-200);
   --color-neutral-300: var(--neutral-300);
@@ -171,18 +171,18 @@
   --color-teal-1000: var(--teal-1000);
   --color-teal-1100: var(--teal-1100);
   --color-teal-1200: var(--teal-1200);
-  --color-pink-100: var(--pink-100);
-  --color-pink-200: var(--pink-200);
-  --color-pink-300: var(--pink-300);
-  --color-pink-400: var(--pink-400);
-  --color-pink-500: var(--pink-500);
-  --color-pink-600: var(--pink-600);
-  --color-pink-700: var(--pink-700);
-  --color-pink-800: var(--pink-800);
-  --color-pink-900: var(--pink-900);
-  --color-pink-1000: var(--pink-1000);
-  --color-pink-1100: var(--pink-1100);
-  --color-pink-1200: var(--pink-1200);
+  --color-sakura-100: var(--sakura-100);
+  --color-sakura-200: var(--sakura-200);
+  --color-sakura-300: var(--sakura-300);
+  --color-sakura-400: var(--sakura-400);
+  --color-sakura-500: var(--sakura-500);
+  --color-sakura-600: var(--sakura-600);
+  --color-sakura-700: var(--sakura-700);
+  --color-sakura-800: var(--sakura-800);
+  --color-sakura-900: var(--sakura-900);
+  --color-sakura-1000: var(--sakura-1000);
+  --color-sakura-1100: var(--sakura-1100);
+  --color-sakura-1200: var(--sakura-1200);
   /* Sage text that meets WCAG AA (4.5:1) on every surface — use as text-brand */
   --color-brand: var(--text-brand);
   --color-popover-foreground: var(--popover-foreground);
@@ -579,19 +579,19 @@
     --teal-1100: hsl(175 46% 9%);
     --teal-1200: hsl(175 42% 6%);
 
-    /* Pink — decorative accent. Fill with white text: 600. Text on light surfaces: 600. Text on dark surfaces: 400 or 500. */
-    --pink-100: hsl(335 70% 96%);
-    --pink-200: hsl(335 68% 92%);
-    --pink-300: hsl(335 64% 85%);
-    --pink-400: hsl(335 58% 74%);
-    --pink-500: hsl(335 52% 62%);
-    --pink-600: hsl(335 50% 50%);
-    --pink-700: hsl(335 52% 42%);
-    --pink-800: hsl(335 52% 34%);
-    --pink-900: hsl(335 50% 27%);
-    --pink-1000: hsl(335 46% 20%);
-    --pink-1100: hsl(335 42% 14%);
-    --pink-1200: hsl(335 38% 9%);
+    /* Sakura — cherry blossom accent. Fill with white text: 600. Fill with dark text: 400 or 500. Text on light surfaces: 600. Text on dark surfaces: 400 or 500. */
+    --sakura-100: hsl(350 80% 97%);
+    --sakura-200: hsl(350 76% 94%);
+    --sakura-300: hsl(350 70% 89%);
+    --sakura-400: hsl(350 64% 82%);
+    --sakura-500: hsl(349 56% 72%);
+    --sakura-600: hsl(347 42% 48%);
+    --sakura-700: hsl(347 44% 40%);
+    --sakura-800: hsl(347 44% 32%);
+    --sakura-900: hsl(347 42% 25%);
+    --sakura-1000: hsl(347 38% 19%);
+    --sakura-1100: hsl(347 34% 13%);
+    --sakura-1200: hsl(347 30% 8%);
 
     --white: hsl(0 0% 100%);
   }
