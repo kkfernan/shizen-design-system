@@ -49,7 +49,7 @@ function DialogOverlay({
 
 /**
  * Figma: ❖ Dialog. Properties map one to one:
- * Show close button            -> showCloseButton
+ * Show close button            -> showCloseButton (the X uses muted-foreground)
  * Show body                    -> content between DialogHeader and DialogFooter
  * Show footer                  -> render a DialogFooter (calls to action live here)
  * Title, Description           -> DialogTitle, DialogDescription
@@ -78,7 +78,7 @@ function DialogContent({
         {showCloseButton && (
           <DialogPrimitive.Close data-slot="dialog-close" asChild>
             <Button hierarchy="ghost" size="sm" variant="icon-only"
-              className="absolute top-2 right-2"
+              className="absolute top-2 right-2 text-muted-foreground"
             >
               <XIcon
               />
