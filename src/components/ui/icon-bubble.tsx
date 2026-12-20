@@ -25,6 +25,13 @@ const iconBubbleVariants = cva(
   }
 )
 
+/**
+ * Figma: ❖ Icon Bubble. Properties map one to one:
+ * Size (lg, md, sm, xs)    -> size: 40, 36, 28, 24px; icon 20px for lg and md, 16px for sm and xs
+ * Shape (Square, Circle)   -> shape: rounded-lg or fully round
+ * Icon (instance swap)     -> children: a lucide icon
+ * Used by the Checkbox card variant, where the bubble's properties are exposed on the Checkbox instance.
+ */
 function IconBubble({
   className,
   shape = "square",

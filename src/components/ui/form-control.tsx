@@ -97,12 +97,7 @@ function FormControl({
           {errorEl}
         </div>
         {icon ? (
-          <span
-            data-slot="form-control-icon"
-            className="ink-muted-foreground [&>svg]:size-5"
-          >
-            {icon}
-          </span>
+          <span data-slot="form-control-icon">{icon}</span>
         ) : null}
       </div>
     )

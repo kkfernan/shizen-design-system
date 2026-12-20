@@ -6,6 +6,7 @@ import { Checkbox as CheckboxPrimitive } from "radix-ui"
 import { cn } from "@/lib/utils"
 import { CheckIcon, MinusIcon } from "lucide-react"
 import { FormControl, type FormControlProps } from "@/components/ui/form-control"
+import { IconBubble } from "@/components/ui/icon-bubble"
 
 // Card variant: a bordered, clickable card around the box and its text.
 const cardClasses =
@@ -16,7 +17,8 @@ const cardClasses =
  * Checked (Unchecked, Checked, Indeterminate)   -> checked: false, true, "indeterminate"
  * State (Default, Focus, Disabled, Invalid)     -> native :focus, disabled, aria-invalid
  * Variant (Default, Card)                       -> variant: "card" makes the whole card the click target
- * Show icon + Icon (Card only)                 -> icon: any icon, shown on the right
+ * Show icon + Icon (Card only)                 -> icon: a bare icon, shown on the right inside an Icon Bubble
+ *                                                  (the bubble's Icon, Size and Shape are exposed on the Figma instance)
  * Show label + Label                            -> label
  * Show hint text + Hint text                    -> hint
  * Show error text + Error text (Invalid state)  -> error: replaces the hint and sets aria-invalid
@@ -34,14 +36,14 @@ function Checkbox({
 }: React.ComponentProps<typeof CheckboxPrimitive.Root> &
   Pick<FormControlProps, "label" | "hint" | "error"> & {
     variant?: "default" | "card"
-    /** Card variant only. */
+    /** Card variant only. Pass a bare icon; it is framed in an IconBubble. */
     icon?: React.ReactNode
   }) {
   return (
     <FormControl
       orientation="horizontal"
       className={variant === "card" ? cardClasses : undefined}
-      icon={variant === "card" ? icon : undefined}
+      icon={variant === "card" && icon ? <IconBubble>{icon}</IconBubble> : undefined}
       label={label}
       hint={hint}
       error={error}
