@@ -535,7 +535,15 @@ export const components: ComponentDocPage[] = [
     title: "Select",
     description: "Displays a list of options for the user to pick from, triggered by a button.",
     section: "components",
-    examples: [main()],
+    examples: [
+      main(),
+      {
+        name: "with-hint-and-error",
+        title: "Label, hint and error",
+        description:
+          "Pass label, hint and error to SelectTrigger to get the full field. error replaces the hint and also sets aria-invalid and the invalid styling.",
+      },
+    ],
   },
   {
     slug: "separator",
