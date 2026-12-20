@@ -84,6 +84,7 @@ function FormControl({
         data-slot="form-control"
         data-orientation="horizontal"
         data-disabled={disabled || undefined}
+        data-invalid={error ? true : undefined}
         className={cn("group flex w-full items-start gap-2", className)}
       >
         {render(a11y)}

@@ -304,6 +304,12 @@ export const components: ComponentDocPage[] = [
         description:
           "Pass label, hint and error to get the full field. error replaces the hint and also sets aria-invalid and the invalid styling.",
       },
+      {
+        name: "card",
+        title: "Card",
+        description:
+          "Set variant=\"card\" to wrap the checkbox in a card where a click anywhere toggles it. Give it a label; the card uses the label as its click target.",
+      },
     ],
   },
   {
