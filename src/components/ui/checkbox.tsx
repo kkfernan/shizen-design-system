@@ -17,7 +17,7 @@ const cardClasses =
  * Checked (Unchecked, Checked, Indeterminate)   -> checked: false, true, "indeterminate"
  * State (Default, Focus, Disabled, Invalid)     -> native :focus, disabled, aria-invalid
  * Variant (Default, Card)                       -> variant: "card" makes the whole card the click target
- * Show icon + Icon (Card only)                 -> icon: a bare icon, shown on the right inside an Icon Bubble
+ * Show icon + Icon (Card only)                 -> icon: a bare icon, shown on the right inside a transparent Icon Bubble
  *                                                  (the bubble's Icon, Size and Shape are exposed on the Figma instance)
  * Show label + Label                            -> label
  * Show hint text + Hint text                    -> hint
@@ -36,14 +36,14 @@ function Checkbox({
 }: React.ComponentProps<typeof CheckboxPrimitive.Root> &
   Pick<FormControlProps, "label" | "hint" | "error"> & {
     variant?: "default" | "card"
-    /** Card variant only. Pass a bare icon; it is framed in an IconBubble. */
+    /** Card variant only. Pass a bare icon; it is framed in a transparent IconBubble. */
     icon?: React.ReactNode
   }) {
   return (
     <FormControl
       orientation="horizontal"
       className={variant === "card" ? cardClasses : undefined}
-      icon={variant === "card" && icon ? <IconBubble>{icon}</IconBubble> : undefined}
+      icon={variant === "card" && icon ? <IconBubble background="transparent">{icon}</IconBubble> : undefined}
       label={label}
       hint={hint}
       error={error}
