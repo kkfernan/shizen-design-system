@@ -46,6 +46,7 @@ import Demo41 from "./input-otp/default"
 import Demo42 from "./input/default"
 import Demo43 from "./input/disabled"
 import Demo44 from "./input/with-label"
+import DemoInputHintError from "./input/with-hint-and-error"
 import Demo45 from "./item/default"
 import Demo46 from "./kbd/default"
 import Demo47 from "./label/default"
@@ -72,6 +73,7 @@ import Demo67 from "./switch/default"
 import Demo68 from "./table/default"
 import Demo69 from "./tabs/default"
 import Demo70 from "./textarea/default"
+import DemoTextareaHintError from "./textarea/with-hint-and-error"
 import Demo71 from "./toggle-group/default"
 import Demo72 from "./toggle/default"
 import Demo73 from "./toggle/outline"
@@ -157,6 +159,7 @@ export const demos: Record<string, ComponentType> = {
   "input/default": Demo42,
   "input/disabled": Demo43,
   "input/with-label": Demo44,
+  "input/with-hint-and-error": DemoInputHintError,
   "item/default": Demo45,
   "kbd/default": Demo46,
   "label/default": Demo47,
@@ -183,6 +186,7 @@ export const demos: Record<string, ComponentType> = {
   "table/default": Demo68,
   "tabs/default": Demo69,
   "textarea/default": Demo70,
+  "textarea/with-hint-and-error": DemoTextareaHintError,
   "toggle-group/default": Demo71,
   "toggle/default": Demo72,
   "toggle/outline": Demo73,

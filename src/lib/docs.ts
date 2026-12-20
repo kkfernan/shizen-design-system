@@ -385,6 +385,12 @@ export const components: ComponentDocPage[] = [
     examples: [
       main(),
       { name: "with-label", title: "With Label" },
+      {
+        name: "with-hint-and-error",
+        title: "Label, hint and error",
+        description:
+          "Pass label, hint and error to get the full field. error also sets aria-invalid and the invalid styling.",
+      },
       { name: "disabled", title: "Disabled" },
     ],
   },
@@ -617,7 +623,15 @@ export const components: ComponentDocPage[] = [
     title: "Textarea",
     description: "Displays a form textarea or a component that looks like a textarea.",
     section: "components",
-    examples: [main()],
+    examples: [
+      main(),
+      {
+        name: "with-hint-and-error",
+        title: "Label, hint and error",
+        description:
+          "Pass label, hint and error to get the full field. error also sets aria-invalid and the invalid styling.",
+      },
+    ],
   },
   {
     slug: "toggle",
