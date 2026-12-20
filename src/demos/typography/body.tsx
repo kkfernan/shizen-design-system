@@ -14,7 +14,7 @@ export default function TypographyBodyDemo() {
         <div key={s.className} className="grid gap-2 py-4 first:pt-0 last:pb-0 sm:grid-cols-[14rem_1fr]">
           <div className="flex flex-col gap-0.5">
             <code className="font-mono text-xs">{s.className}</code>
-            <span className="text-xs text-muted-foreground">
+            <span className="text-xs ink-muted-foreground">
               {s.figma} · {s.spec} · Regular to Bold
             </span>
           </div>
@@ -22,7 +22,7 @@ export default function TypographyBodyDemo() {
             <p className={s.className}>
               Shizen pairs a muted sage with warm, paper-like neutrals so interfaces feel calm.
             </p>
-            <p className={`${s.className} flex flex-wrap gap-x-4 text-muted-foreground`}>
+            <p className={`${s.className} flex flex-wrap gap-x-4 ink-muted-foreground`}>
               {weights.map((w) => (
                 <span key={w} className={w}>
                   {w.replace("font-", "")}

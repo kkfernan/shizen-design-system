@@ -66,7 +66,7 @@ function FormControl({
         <p
           id={hintId}
           data-slot="form-control-hint"
-          className="text-sm text-muted-foreground group-data-[disabled=true]:opacity-50"
+          className="text-sm ink-muted-foreground group-data-[disabled=true]:opacity-50"
         >
           {hint}
         </p>
@@ -76,7 +76,7 @@ function FormControl({
           id={errorId}
           data-slot="form-control-error"
           role="alert"
-          className="text-sm text-destructive group-data-[disabled=true]:opacity-50"
+          className="text-sm ink-destructive group-data-[disabled=true]:opacity-50"
         >
           {error}
         </p>

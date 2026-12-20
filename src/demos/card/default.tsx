@@ -16,7 +16,7 @@ export default function CardDemo() {
         <CardDescription>Notes from the first light of the day.</CardDescription>
       </CardHeader>
       <CardContent>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm ink-muted-foreground">
           The tomatoes are ripening by the fence and the first basil leaves are
           ready to pick.
         </p>

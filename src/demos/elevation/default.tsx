@@ -14,13 +14,13 @@ export default function ElevationDemo() {
       {levels.map(({ level, className, note }) => (
         <div key={level} className="flex flex-col gap-3">
           <div
-            className={`flex h-24 items-center justify-center rounded-lg border bg-card text-card-foreground ${className}`}
+            className={`flex h-24 items-center justify-center rounded-lg border bg-card ink-card-foreground ${className}`}
           >
             <span className="text-sm font-medium">Level {level}</span>
           </div>
           <div className="flex flex-col">
             <code className="font-mono text-xs">{className}</code>
-            <span className="text-xs text-muted-foreground">{note}</span>
+            <span className="text-xs ink-muted-foreground">{note}</span>
           </div>
         </div>
       ))}

@@ -25,7 +25,7 @@ export function DocsNav({ onNavigate }: { onNavigate?: () => void }) {
     <nav className="flex flex-col gap-6">
       {groups.map((group) => (
         <div key={group.label} className="flex flex-col gap-0.5">
-          <h4 className="px-2 pb-1 font-sans text-xs font-medium text-muted-foreground">
+          <h4 className="px-2 pb-1 font-sans text-xs font-medium ink-muted-foreground">
             {group.label}
           </h4>
           {group.items.map((item) => {
@@ -37,8 +37,8 @@ export function DocsNav({ onNavigate }: { onNavigate?: () => void }) {
                 onClick={onNavigate}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "rounded-md px-2 py-1 text-sm text-foreground/80 transition-colors hover:bg-accent hover:text-accent-foreground",
-                  active && "bg-accent font-medium text-accent-foreground"
+                  "rounded-md px-2 py-1 text-sm ink-foreground/80 transition-colors hover:bg-accent hover:ink-accent-foreground",
+                  active && "bg-accent font-medium ink-accent-foreground"
                 )}
               >
                 {item.title}

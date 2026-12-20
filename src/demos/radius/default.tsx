@@ -14,7 +14,7 @@ export default function RadiusDemo() {
       {tokens.map((token) => (
         <div key={token.name} className="flex flex-col items-center gap-2">
           <div className={`size-16 border bg-muted ${token.className}`} />
-          <code className="font-mono text-xs text-muted-foreground">{token.className}</code>
+          <code className="font-mono text-xs ink-muted-foreground">{token.className}</code>
         </div>
       ))}
     </div>

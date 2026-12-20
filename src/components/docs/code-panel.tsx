@@ -25,7 +25,7 @@ export function CodePanel({
   return (
     <div className={cn("group/code relative bg-code text-sm", className)}>
       {title ? (
-        <div className="flex h-10 items-center gap-2 border-b px-4 text-xs text-muted-foreground">
+        <div className="flex h-10 items-center gap-2 border-b px-4 text-xs ink-muted-foreground">
           <FileCode className="size-3.5" />
           <span className="font-mono">{title}</span>
           <CopyButton value={raw} className="ml-auto" />

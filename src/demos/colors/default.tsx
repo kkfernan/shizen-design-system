@@ -45,7 +45,7 @@ export default function ColorsDemo() {
           </div>
           <div className="flex flex-col">
             <span className="text-sm font-medium">{token}</span>
-            <code className="font-mono text-xs text-muted-foreground">{className}</code>
+            <code className="font-mono text-xs ink-muted-foreground">{className}</code>
           </div>
         </div>
       ))}

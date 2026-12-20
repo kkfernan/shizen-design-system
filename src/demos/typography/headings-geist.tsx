@@ -18,7 +18,7 @@ export default function TypographyHeadingsGeistDemo() {
         <div key={s.className} className="grid gap-2 py-4 first:pt-0 last:pb-0 sm:grid-cols-[14rem_1fr] sm:items-baseline">
           <div className="flex flex-col gap-0.5">
             <code className="font-mono text-xs">{s.className}</code>
-            <span className="text-xs text-muted-foreground">
+            <span className="text-xs ink-muted-foreground">
               {s.figma} · {s.spec}
             </span>
           </div>

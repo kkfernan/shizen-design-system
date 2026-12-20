@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const iconBubbleVariants = cva(
-  "inline-flex shrink-0 items-center justify-center bg-muted text-muted-foreground [&>svg]:pointer-events-none [&>svg]:shrink-0",
+  "inline-flex shrink-0 items-center justify-center bg-muted ink-muted-foreground [&>svg]:pointer-events-none [&>svg]:shrink-0",
   {
     variants: {
       shape: {

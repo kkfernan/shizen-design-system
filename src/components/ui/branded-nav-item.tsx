@@ -27,7 +27,7 @@ function BrandedNavItem({
       data-active={isActive}
       aria-current={isActive ? "page" : undefined}
       className={cn(
-        "group/branded-nav-item flex w-full items-center gap-1 rounded-sm text-sm leading-normal text-muted-foreground transition-colors outline-none hover:text-brand focus-visible:ring-3 focus-visible:ring-ring/50 data-[active=true]:text-brand",
+        "group/branded-nav-item flex w-full items-center gap-1 rounded-sm text-sm leading-normal ink-muted-foreground transition-colors outline-none hover:ink-brand focus-visible:ring-3 focus-visible:ring-ring/50 data-[active=true]:ink-brand",
         className
       )}
       {...props}

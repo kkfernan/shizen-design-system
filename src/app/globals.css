@@ -29,6 +29,7 @@
   --color-border-subdued: var(--border-subdued);
   --color-border-strong: var(--border-strong);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -39,7 +40,7 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
   --color-destructive-subtle: var(--destructive-subtle);
-  /* Color primitives — raw ramps, 100 (lightest) to 1200 (darkest). Use as bg-sage-600, text-neutral-700 ... */
+  /* Color primitives — raw ramps, 100 (lightest) to 1200 (darkest). Use as bg-sage-600, ink-neutral-700 ... */
   --color-neutral-*: initial;
   --color-sage-*: initial;
   --color-red-*: initial;
@@ -183,8 +184,8 @@
   --color-sakura-1000: var(--sakura-1000);
   --color-sakura-1100: var(--sakura-1100);
   --color-sakura-1200: var(--sakura-1200);
-  /* Sage text that meets WCAG AA (4.5:1) on every surface — use as text-brand */
-  --color-brand: var(--text-brand);
+  /* Sage text that meets WCAG AA (4.5:1) on every surface — use as ink-brand */
+  --color-brand: var(--ink-brand);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -239,6 +240,19 @@
   --shadow-lg: var(--elevation-3);
   --shadow-xl: var(--elevation-4);
   --shadow-2xl: var(--elevation-5);
+}
+
+/* ink-* sets a text color from any color token or primitive: ink-foreground, ink-brand, ink-sage-700, ink-destructive/80.
+   Use it for color only. text-* is reserved for font size and alignment. */
+@utility ink-* {
+  color: --value(--color-*, [color]);
+  color: color-mix(in oklab, --value(--color-*) calc(--modifier(integer) * 1%), transparent);
+}
+@utility ink-current {
+  color: currentColor;
+}
+@utility ink-transparent {
+  color: transparent;
 }
 
 /* surface-* sets a background from any color token or primitive: surface-primary, surface-card, surface-sage-600.
@@ -605,7 +619,7 @@
     --primary-foreground: var(--white);
 
     /* Sage for text on neutral surfaces: sage-700 is 4.7:1+ on every surface (WCAG AA) */
-    --text-brand: var(--sage-700);
+    --ink-brand: var(--sage-700);
 
     --secondary: var(--neutral-300);
     --secondary-foreground: var(--neutral-800);
@@ -680,7 +694,7 @@
     /* Dark text on the light sage: 7.4:1 (white was 2.4:1) */
     --primary-foreground: var(--neutral-1200);
 
-    --text-brand: var(--sage-500);
+    --ink-brand: var(--sage-500);
 
     --secondary: var(--neutral-900);
     --secondary-foreground: var(--neutral-400);

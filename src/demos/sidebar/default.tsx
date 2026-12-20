@@ -60,7 +60,7 @@ export default function SidebarDemo() {
         <SidebarInset className="min-h-0">
           <div className="flex items-center gap-2 border-b p-3">
             <SidebarTrigger />
-            <span className="text-sm text-muted-foreground">Main content</span>
+            <span className="text-sm ink-muted-foreground">Main content</span>
           </div>
         </SidebarInset>
       </SidebarProvider>

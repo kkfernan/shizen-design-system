@@ -58,10 +58,10 @@ export default function TypographyScaleDemo() {
     <div className="grid w-full gap-8 sm:grid-cols-2">
       {sections.map((section) => (
         <div key={section.title} className="flex flex-col">
-          <span className="pb-2 text-xs font-medium text-muted-foreground">{section.title}</span>
+          <span className="pb-2 text-xs font-medium ink-muted-foreground">{section.title}</span>
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b text-xs text-muted-foreground">
+              <tr className="border-b text-xs ink-muted-foreground">
                 <th className="py-1.5 pr-3 font-medium">Figma</th>
                 <th className="py-1.5 pr-3 font-medium">Class</th>
                 <th className="py-1.5 font-medium">Value</th>
@@ -76,7 +76,7 @@ export default function TypographyScaleDemo() {
                   <td className="py-1.5 pr-3">
                     <code className="font-mono text-xs">{cls}</code>
                   </td>
-                  <td className="py-1.5 text-xs text-muted-foreground">{value}</td>
+                  <td className="py-1.5 text-xs ink-muted-foreground">{value}</td>
                 </tr>
               ))}
             </tbody>

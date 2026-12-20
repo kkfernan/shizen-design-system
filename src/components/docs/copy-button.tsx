@@ -18,7 +18,7 @@ export function CopyButton({ value, className }: { value: string; className?: st
   return (
     <Button hierarchy="ghost" size="xs" variant="icon-only"
       aria-label={copied ? "Copied" : "Copy code"}
-      className={cn("text-muted-foreground hover:text-foreground", className)}
+      className={cn("ink-muted-foreground hover:ink-foreground", className)}
       onClick={() => {
         navigator.clipboard.writeText(value).then(() => setCopied(true))
       }}

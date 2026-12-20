@@ -30,13 +30,13 @@ export default function TypographyLabelEyebrowDemo() {
     <div className="flex w-full flex-col gap-8">
       {groups.map((g) => (
         <div key={g.title} className="flex flex-col">
-          <span className="pb-2 text-xs font-medium text-muted-foreground">{g.title}</span>
+          <span className="pb-2 text-xs font-medium ink-muted-foreground">{g.title}</span>
           <div className="flex flex-col divide-y">
             {g.items.map((s) => (
               <div key={s.className} className="grid gap-2 py-3 sm:grid-cols-[14rem_1fr] sm:items-center">
                 <div className="flex flex-col gap-0.5">
                   <code className="font-mono text-xs">{s.className}</code>
-                  <span className="text-xs text-muted-foreground">
+                  <span className="text-xs ink-muted-foreground">
                     {s.figma} · {s.spec}
                   </span>
                 </div>

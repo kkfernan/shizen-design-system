@@ -32,13 +32,14 @@ These are never broken. If a task seems to require breaking one, stop and ask.
 
 Two layers. Always use the semantic layer.
 
-1. **Primitives** are raw ramps: `neutral`, `sage` (brand), `red`, `salem` (success), `amber` (warning), `blue` and `purple` (reserved), each from `100` (lightest) to `1200` (darkest). Use one only when no semantic token fits, for example `surface-sage-600` or `text-neutral-700`.
+1. **Primitives** are raw ramps: `neutral`, `sage` (brand), `red`, `salem` (success), `amber` (warning), `blue` and `purple` (reserved), each from `100` (lightest) to `1200` (darkest). Use one only when no semantic token fits, for example `surface-sage-600` or `ink-neutral-700`.
 2. **Semantic tokens** point at primitives and switch between light and dark: `background`, `foreground`, `primary`, `secondary`, `muted`, `accent`, `card`, `popover`, `border`, `input`, `ring`, `destructive`, `destructive-subtle`, `sidebar-*`, `chart-1..5`.
 
 ### Color rules
 
+- Text color: use `ink-*` (for example `ink-foreground`, `ink-muted-foreground`, `ink-brand`, `ink-destructive/80`). Never use `text-*` for color: `text-*` is only for font size and alignment. In Figma these are the `ink/...` variables.
 - Backgrounds: use `surface-*` (for example `surface-primary`, `surface-card`, `surface-sage-600`). It is equivalent to `bg-*`; prefer it for new code.
-- Sage text and links: use `text-brand`. Do **not** use `text-primary`; it fails AA on some surfaces.
+- Sage text and links: use `ink-brand`. Do **not** use `ink-primary`; it fails AA on some surfaces.
 - Borders: `border-border` by default, `border-subdued` for quiet dividers, `border-strong` for emphasis.
 - Destructive: `destructive` for text and icons, `destructive-subtle` for the tinted background behind it.
 - Status colors: salem for success, amber for warning. Pair fills with the text colors noted in `globals.css`.
@@ -75,12 +76,12 @@ Two layers. Always use the semantic layer.
 
 ## Do and don't
 
-- **Do** use semantic tokens and `surface-*` / `text-*` / `border-*` classes.
+- **Do** use semantic tokens and `surface-*` / `ink-*` / `border-*` classes.
 - **Do** check both light and dark mode after any visual change.
 - **Do** keep Figma and code names in sync (code leads); update the docs token-mapping demo when a token changes.
 - **Don't** use primitives (`sage-600`, `neutral-300`) inside components when a semantic token exists.
 - **Don't** use Tailwind's default palette names that Shizen overrides (`red`, `amber`, `blue`, `purple`, `neutral` are replaced by Shizen ramps).
-- **Don't** use `text-primary` for text on neutral surfaces. Use `text-brand`.
+- **Don't** use `ink-primary` for text on neutral surfaces. Use `ink-brand`.
 - **Don't** add arbitrary values (`text-[13px]`, `rounded-[7px]`, `shadow-[...]`) when a token exists.
 - **Don't** edit `src/components/ui` for one-off needs; compose or extend with `className`.
 

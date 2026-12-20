@@ -17,7 +17,7 @@ export async function ComponentPreview({
 
   if (!Demo || source === null) {
     return (
-      <p className="rounded-lg border border-dashed p-6 text-sm text-muted-foreground">
+      <p className="rounded-lg border border-dashed p-6 text-sm ink-muted-foreground">
         Missing demo: <code>src/demos/{slug}/{name}.tsx</code>
       </p>
     )

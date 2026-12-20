@@ -207,13 +207,13 @@ export default function ColorsPrimitivesDemo() {
         <div key={ramp.name} className="flex flex-col gap-3">
           <div className="flex items-baseline gap-2">
             <span className="text-sm font-medium">{ramp.name}</span>
-            <span className="text-xs text-muted-foreground">{ramp.note}</span>
+            <span className="text-xs ink-muted-foreground">{ramp.note}</span>
           </div>
           <div className="grid grid-cols-6 gap-2 sm:grid-cols-12">
             {ramp.steps.map(({ step, className }) => (
               <div key={step} className="flex flex-col gap-1.5">
                 <div className={`h-12 rounded-md border ${className}`} />
-                <span className="font-mono text-xs text-muted-foreground">{step}</span>
+                <span className="font-mono text-xs ink-muted-foreground">{step}</span>
               </div>
             ))}
           </div>

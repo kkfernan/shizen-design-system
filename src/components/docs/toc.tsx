@@ -28,16 +28,16 @@ export function Toc({ items }: { items: TocItem[] }) {
 
   return (
     <div className="flex flex-col gap-2 text-sm">
-      <p className="text-xs font-medium text-muted-foreground">On This Page</p>
+      <p className="text-xs font-medium ink-muted-foreground">On This Page</p>
       <ul className="flex flex-col gap-1.5">
         {items.map((item) => (
           <li key={item.id}>
             <a
               href={`#${item.id}`}
               className={cn(
-                "block text-muted-foreground transition-colors hover:text-foreground",
+                "block ink-muted-foreground transition-colors hover:ink-foreground",
                 item.depth === 3 && "pl-3",
-                active === item.id && "text-foreground"
+                active === item.id && "ink-foreground"
               )}
             >
               {item.title}

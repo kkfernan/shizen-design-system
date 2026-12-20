@@ -16,7 +16,7 @@ export default function ElevationUsageDemo() {
       {usage.map(({ level, components }) => (
         <div key={level} className="flex flex-col gap-1 py-3 sm:flex-row sm:gap-6">
           <code className="w-36 shrink-0 font-mono text-xs">shadow-elevation-{level}</code>
-          <span className="text-sm text-muted-foreground">
+          <span className="text-sm ink-muted-foreground">
             {components.length ? components.join(", ") : "Not used by any component yet."}
           </span>
         </div>

@@ -14,7 +14,7 @@ export default function ElevationValuesDemo() {
     <div className="w-full overflow-x-auto">
       <table className="w-full min-w-[30rem] text-left text-sm">
         <thead>
-          <tr className="border-b text-xs text-muted-foreground">
+          <tr className="border-b text-xs ink-muted-foreground">
             <th className="py-2 pr-4 font-medium">Level</th>
             <th className="py-2 pr-4 font-medium">Contact shadow</th>
             <th className="py-2 pr-4 font-medium">Ambient shadow</th>

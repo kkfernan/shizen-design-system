@@ -30,7 +30,7 @@ const links = [
 export function Logo({ className }: { className?: string }) {
   return (
     <span className={cn("flex items-center gap-2 font-semibold", className)}>
-      <span className="flex size-6 items-center justify-center rounded-md bg-primary text-primary-foreground">
+      <span className="flex size-6 items-center justify-center rounded-md bg-primary ink-primary-foreground">
         <svg viewBox="0 0 24 24" fill="none" className="size-3.5" aria-hidden>
           <path
             d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14Zm0 0 7-7"
@@ -77,8 +77,8 @@ export function SiteHeader() {
               key={link.href}
               href={link.href}
               className={cn(
-                "rounded-md px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground",
-                link.match(pathname) && "text-foreground"
+                "rounded-md px-2.5 py-1.5 text-sm ink-muted-foreground transition-colors hover:ink-foreground",
+                link.match(pathname) && "ink-foreground"
               )}
             >
               {link.title}

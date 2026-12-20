@@ -32,11 +32,11 @@ export default function TypographyDemo() {
         <div key={f.name} className="grid gap-3 py-5 first:pt-0 last:pb-0 sm:grid-cols-[14rem_1fr] sm:items-center">
           <div className="flex flex-col gap-0.5">
             <span className="text-sm font-medium">
-              {f.name} <span className="font-normal text-muted-foreground">· {f.role}</span>
+              {f.name} <span className="font-normal ink-muted-foreground">· {f.role}</span>
             </span>
             <code className="font-mono text-xs">{f.className}</code>
-            <span className="text-xs text-muted-foreground">Figma: {f.figma}</span>
-            <span className="text-xs text-muted-foreground">{f.weights}</span>
+            <span className="text-xs ink-muted-foreground">Figma: {f.figma}</span>
+            <span className="text-xs ink-muted-foreground">{f.weights}</span>
           </div>
           <p className={f.sample}>The quick brown fox</p>
         </div>

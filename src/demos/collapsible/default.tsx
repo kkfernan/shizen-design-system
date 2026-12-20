@@ -15,7 +15,7 @@ export default function CollapsibleDemo() {
           {open ? "Hide" : "Show"} details
         </Button>
       </CollapsibleTrigger>
-      <CollapsibleContent className="pt-2 text-sm text-muted-foreground">
+      <CollapsibleContent className="pt-2 text-sm ink-muted-foreground">
         Here is the hidden content that expands and collapses.
       </CollapsibleContent>
     </Collapsible>

@@ -34,21 +34,21 @@ const caseStudies = [
 
 export default function Home() {
   return (
-    <div className="dark min-h-screen bg-background text-foreground font-sans">
+    <div className="dark min-h-screen bg-background ink-foreground font-sans">
       {/* Nav */}
       <header className="sticky top-0 z-40 border-b border-border/50 bg-background/80 backdrop-blur-sm">
         <div className="mx-auto flex max-w-4xl items-center justify-between px-6 py-4">
-          <span className="text-sm font-medium text-foreground">Kenneth Fernandez</span>
+          <span className="text-sm font-medium ink-foreground">Kenneth Fernandez</span>
           <nav className="flex items-center gap-6">
             <Link
               href="#work"
-              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+              className="text-sm ink-muted-foreground transition-colors hover:ink-foreground"
             >
               Work
             </Link>
             <Link
               href="#about"
-              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+              className="text-sm ink-muted-foreground transition-colors hover:ink-foreground"
             >
               About
             </Link>
@@ -62,15 +62,15 @@ export default function Home() {
       <main className="mx-auto max-w-4xl px-6">
         {/* Hero */}
         <section className="py-24 sm:py-32">
-          <p className="mb-4 text-sm font-medium tracking-widest text-brand uppercase">
+          <p className="mb-4 text-sm font-medium tracking-widest ink-brand uppercase">
             Product Designer
           </p>
-          <h1 className="mb-6 text-4xl font-light leading-tight tracking-tight text-foreground sm:text-5xl">
+          <h1 className="mb-6 text-4xl font-light leading-tight tracking-tight ink-foreground sm:text-5xl">
             Designing products people
             <br />
-            <span className="text-brand">actually want to use.</span>
+            <span className="ink-brand">actually want to use.</span>
           </h1>
-          <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
+          <p className="max-w-xl text-lg leading-relaxed ink-muted-foreground">
             I work at the intersection of research, systems thinking, and craft — helping teams ship
             products that are clear, accessible, and built to last.
           </p>
@@ -92,7 +92,7 @@ export default function Home() {
 
         {/* Case Studies */}
         <section id="work" className="pb-24">
-          <h2 className="mb-12 text-xs font-medium tracking-widest text-muted-foreground uppercase">
+          <h2 className="mb-12 text-xs font-medium tracking-widest ink-muted-foreground uppercase">
             Selected work
           </h2>
           <div className="flex flex-col divide-y divide-border/50">
@@ -102,17 +102,17 @@ export default function Home() {
                 href={study.href}
                 className="group flex flex-col gap-4 py-10 sm:flex-row sm:gap-12 transition-opacity hover:opacity-80"
               >
-                <span className="shrink-0 text-xs font-mono text-muted-foreground/60 sm:w-8 sm:pt-1">
+                <span className="shrink-0 text-xs font-mono ink-muted-foreground/60 sm:w-8 sm:pt-1">
                   {study.id}
                 </span>
                 <div className="flex flex-1 flex-col gap-3">
                   <div className="flex items-start justify-between gap-4">
-                    <h3 className="text-xl font-normal leading-snug text-foreground group-hover:text-brand transition-colors">
+                    <h3 className="text-xl font-normal leading-snug ink-foreground group-hover:ink-brand transition-colors">
                       {study.title}
                     </h3>
-                    <span className="shrink-0 text-sm text-muted-foreground">{study.year}</span>
+                    <span className="shrink-0 text-sm ink-muted-foreground">{study.year}</span>
                   </div>
-                  <p className="text-base leading-relaxed text-muted-foreground">
+                  <p className="text-base leading-relaxed ink-muted-foreground">
                     {study.description}
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -132,23 +132,23 @@ export default function Home() {
         <section id="about" className="border-t border-border/50 py-24">
           <div className="grid gap-12 sm:grid-cols-2">
             <div>
-              <h2 className="mb-6 text-xs font-medium tracking-widest text-muted-foreground uppercase">
+              <h2 className="mb-6 text-xs font-medium tracking-widest ink-muted-foreground uppercase">
                 About
               </h2>
-              <p className="text-base leading-relaxed text-muted-foreground">
+              <p className="text-base leading-relaxed ink-muted-foreground">
                 I&apos;m a product designer with 5+ years of experience across B2B SaaS, fintech,
                 and consumer products. I care deeply about the people I design for — and the teams
                 I build with.
               </p>
-              <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+              <p className="mt-4 text-base leading-relaxed ink-muted-foreground">
                 Currently open to full-time roles and select freelance projects.
               </p>
             </div>
             <div>
-              <h2 className="mb-6 text-xs font-medium tracking-widest text-muted-foreground uppercase">
+              <h2 className="mb-6 text-xs font-medium tracking-widest ink-muted-foreground uppercase">
                 Skills
               </h2>
-              <ul className="flex flex-col gap-2 text-base text-muted-foreground">
+              <ul className="flex flex-col gap-2 text-base ink-muted-foreground">
                 {[
                   "Product strategy & vision",
                   "User research & usability testing",
@@ -171,11 +171,11 @@ export default function Home() {
       {/* Footer */}
       <footer className="border-t border-border/50">
         <div className="mx-auto flex max-w-4xl items-center justify-between px-6 py-8">
-          <span className="text-sm text-muted-foreground">© 2026 Kenneth Fernandez</span>
+          <span className="text-sm ink-muted-foreground">© 2026 Kenneth Fernandez</span>
           <div className="flex items-center gap-6">
             <a
               href="mailto:kennethfernandez91@gmail.com"
-              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+              className="text-sm ink-muted-foreground transition-colors hover:ink-foreground"
             >
               Email
             </a>
@@ -183,7 +183,7 @@ export default function Home() {
               href="https://linkedin.com/in/kennethfernandez"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+              className="text-sm ink-muted-foreground transition-colors hover:ink-foreground"
             >
               LinkedIn
             </a>
@@ -191,7 +191,7 @@ export default function Home() {
               href="https://github.com/kkfernan"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+              className="text-sm ink-muted-foreground transition-colors hover:ink-foreground"
             >
               GitHub
             </a>

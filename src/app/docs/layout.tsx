@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function DocsLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-h-svh flex-1 flex-col bg-background text-foreground">
+    <div className="flex min-h-svh flex-1 flex-col bg-background ink-foreground">
       <SiteHeader />
       <div className="mx-auto flex w-full max-w-screen-2xl flex-1">
         <aside className="sticky top-14 hidden h-[calc(100svh-3.5rem)] w-64 shrink-0 overflow-y-auto border-r px-4 py-8 lg:block">

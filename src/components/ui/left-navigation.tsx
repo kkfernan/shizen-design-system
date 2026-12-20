@@ -22,7 +22,7 @@ function LeftNavigationHeader({ className, ...props }: React.ComponentProps<"div
     <div
       data-slot="left-navigation-header"
       className={cn(
-        "flex w-full flex-col gap-2 p-6 text-sm leading-normal text-muted-foreground",
+        "flex w-full flex-col gap-2 p-6 text-sm leading-normal ink-muted-foreground",
         className
       )}
       {...props}

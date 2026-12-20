@@ -16,7 +16,7 @@ export default function TypographyWeightsDemo() {
             {w.label} <span className="italic">Italic</span>
           </p>
           <code className="font-mono text-xs">{w.className}</code>
-          <span className="text-xs text-muted-foreground">{w.figma}</span>
+          <span className="text-xs ink-muted-foreground">{w.figma}</span>
         </div>
       ))}
     </div>

@@ -45,7 +45,7 @@ export function CommandMenu() {
     <>
       <Button hierarchy="secondary"
         onClick={() => setOpen(true)}
-        className="h-8 justify-start gap-2 rounded-lg bg-muted/60 px-2.5 font-normal text-muted-foreground shadow-none md:w-56 lg:w-64"
+        className="h-8 justify-start gap-2 rounded-lg bg-muted/60 px-2.5 font-normal ink-muted-foreground shadow-none md:w-56 lg:w-64"
       >
         <Search className="size-4" />
         <span className="hidden sm:inline">Search documentation...</span>

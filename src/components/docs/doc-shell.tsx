@@ -23,7 +23,7 @@ export function DocShell({
             <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
             <DocPagerArrows href={href} />
           </div>
-          <p className="text-base text-pretty text-muted-foreground">{description}</p>
+          <p className="text-base text-pretty ink-muted-foreground">{description}</p>
         </header>
         {children}
         <DocPager href={href} />
@@ -63,7 +63,7 @@ export function DocSection({
       >
         <a href={`#${id}`}>{title}</a>
       </Heading>
-      {description && <p className="-mt-2 text-sm text-muted-foreground">{description}</p>}
+      {description && <p className="-mt-2 text-sm ink-muted-foreground">{description}</p>}
       {children}
     </section>
   )

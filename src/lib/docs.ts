@@ -36,7 +36,7 @@ export const foundations: DocPage[] = [
         name: "primitives",
         title: "Primitives",
         description:
-          "Raw color ramps from 100 (lightest) to 1200 (darkest). Use them as surface-sage-600 (backgrounds) or text-neutral-700 (text) only when no semantic token fits; components should use the semantic tokens.",
+          "Raw color ramps from 100 (lightest) to 1200 (darkest). Use them as surface-sage-600 (backgrounds) or ink-neutral-700 (text) only when no semantic token fits; components should use the semantic tokens.",
       },
       {
         name: "mapping",
@@ -48,7 +48,7 @@ export const foundations: DocPage[] = [
         name: "text",
         title: "Text",
         description:
-          "Use text-brand for sage text and links. It meets WCAG AA (4.5:1) on every surface in light and dark mode; text-primary does not.",
+          "Use ink-brand for sage text and links. It meets WCAG AA (4.5:1) on every surface in light and dark mode; ink-primary does not.",
       },
     ],
   },
@@ -188,7 +188,7 @@ export const components: ComponentDocPage[] = [
       {
         name: "states",
         title: "States",
-        description: "Idle uses muted text; hover and selected use text-brand. Only selected shows the dot.",
+        description: "Idle uses muted text; hover and selected use ink-brand. Only selected shows the dot.",
       },
       {
         name: "next-link",
