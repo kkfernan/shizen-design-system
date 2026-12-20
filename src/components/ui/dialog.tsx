@@ -47,6 +47,14 @@ function DialogOverlay({
   )
 }
 
+/**
+ * Figma: ❖ Dialog. Properties map one to one:
+ * Show close button            -> showCloseButton
+ * Show body                    -> content between DialogHeader and DialogFooter
+ * Show footer                  -> render a DialogFooter (calls to action live here)
+ * Title, Description           -> DialogTitle, DialogDescription
+ * The footer has no fill or border and its buttons sit on the right, primary last.
+ */
 function DialogContent({
   className,
   children,
@@ -105,7 +113,7 @@ function DialogFooter({
     <div
       data-slot="dialog-footer"
       className={cn(
-        "-mx-4 -mb-4 flex flex-col-reverse gap-2 rounded-b-xl border-t bg-muted/50 p-4 sm:flex-row sm:justify-end",
+        "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end",
         className
       )}
       {...props}

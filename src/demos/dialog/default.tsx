@@ -8,21 +8,25 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
+import { Input } from "@/components/ui/input"
 
 export default function DialogDemo() {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button hierarchy="outline">Open Dialog</Button>
+        <Button hierarchy="outline">Rename garden</Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Edit profile</DialogTitle>
-          <DialogDescription>Make changes to your profile here.</DialogDescription>
+          <DialogTitle>Rename your garden</DialogTitle>
+          <DialogDescription>
+            Pick a name you will see on every seed packet.
+          </DialogDescription>
         </DialogHeader>
+        <Input label="Garden name" placeholder="Moss & Fern" />
         <DialogFooter>
           <Button hierarchy="outline">Cancel</Button>
-          <Button>Save changes</Button>
+          <Button>Save name</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
