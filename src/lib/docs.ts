@@ -540,7 +540,22 @@ export const components: ComponentDocPage[] = [
     title: "Radio Group",
     description: "A set of checkable buttons where no more than one can be checked at a time.",
     section: "components",
-    examples: [main()],
+    examples: [
+      main(),
+      { name: "disabled", title: "Disabled" },
+      {
+        name: "card",
+        title: "Card",
+        description:
+          'Use variant="card" to turn each item into a clickable card. Pass icon for a bare icon on the right, framed in a transparent Icon Bubble. A label is required.',
+      },
+      {
+        name: "with-hint-and-error",
+        title: "Label, hint and error",
+        description:
+          "Each item takes label, hint and error. error replaces the hint and also sets aria-invalid and the invalid styling.",
+      },
+    ],
   },
   {
     slug: "resizable",

@@ -65,6 +65,9 @@ import Demo52 from "./pagination/default"
 import Demo53 from "./popover/default"
 import Demo54 from "./progress/default"
 import Demo55 from "./radio-group/default"
+import DemoRadioCard from "./radio-group/card"
+import DemoRadioDisabled from "./radio-group/disabled"
+import DemoRadioHintError from "./radio-group/with-hint-and-error"
 import Demo56 from "./radius/default"
 import Demo57 from "./resizable/default"
 import Demo58 from "./scroll-area/default"
@@ -188,6 +191,9 @@ export const demos: Record<string, ComponentType> = {
   "popover/default": Demo53,
   "progress/default": Demo54,
   "radio-group/default": Demo55,
+  "radio-group/card": DemoRadioCard,
+  "radio-group/disabled": DemoRadioDisabled,
+  "radio-group/with-hint-and-error": DemoRadioHintError,
   "radius/default": Demo56,
   "resizable/default": Demo57,
   "scroll-area/default": Demo58,
