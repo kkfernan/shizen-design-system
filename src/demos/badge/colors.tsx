@@ -1,20 +1,37 @@
 import { Badge } from "@/components/ui/badge"
 
+const colors = [
+  "neutral",
+  "sage",
+  "salem",
+  "teal",
+  "blue",
+  "purple",
+  "sakura",
+  "red",
+  "orange",
+  "amber",
+  "yellow",
+  "sand",
+] as const
+
 export default function BadgeColorsDemo() {
   return (
-    <div className="flex flex-wrap items-center justify-center gap-2">
-      <Badge color="neutral">Neutral</Badge>
-      <Badge color="sage">Sage</Badge>
-      <Badge color="salem">Salem</Badge>
-      <Badge color="teal">Teal</Badge>
-      <Badge color="blue">Blue</Badge>
-      <Badge color="purple">Purple</Badge>
-      <Badge color="sakura">Sakura</Badge>
-      <Badge color="red">Red</Badge>
-      <Badge color="orange">Orange</Badge>
-      <Badge color="amber">Amber</Badge>
-      <Badge color="yellow">Yellow</Badge>
-      <Badge color="sand">Sand</Badge>
+    <div className="flex flex-col items-center gap-3">
+      <div className="flex flex-wrap items-center justify-center gap-2">
+        {colors.map((color) => (
+          <Badge key={color} color={color}>
+            {color[0].toUpperCase() + color.slice(1)}
+          </Badge>
+        ))}
+      </div>
+      <div className="flex flex-wrap items-center justify-center gap-2">
+        {colors.map((color) => (
+          <Badge key={color} color={color} appearance="outline">
+            {color[0].toUpperCase() + color.slice(1)}
+          </Badge>
+        ))}
+      </div>
     </div>
   )
 }
