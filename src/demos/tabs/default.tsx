@@ -8,13 +8,13 @@ export default function TabsDemo() {
         <TabsTrigger value="seedlings">Seedlings</TabsTrigger>
         <TabsTrigger value="harvest">Harvest</TabsTrigger>
       </TabsList>
-      <TabsContent value="seeds" className="text-sm ink-muted-foreground">
+      <TabsContent value="seeds" className="body-sm ink-muted-foreground">
         Sort your packets by season and keep them somewhere cool and dry.
       </TabsContent>
-      <TabsContent value="seedlings" className="text-sm ink-muted-foreground">
+      <TabsContent value="seedlings" className="body-sm ink-muted-foreground">
         Water gently each morning and give them a bright windowsill.
       </TabsContent>
-      <TabsContent value="harvest" className="text-sm ink-muted-foreground">
+      <TabsContent value="harvest" className="body-sm ink-muted-foreground">
         Pick herbs early, while the leaves are still soft and fragrant.
       </TabsContent>
     </Tabs>

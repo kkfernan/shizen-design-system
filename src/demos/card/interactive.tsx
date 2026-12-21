@@ -15,7 +15,7 @@ export default function CardInteractiveDemo() {
           <CardDescription>Notes from the last light of the day.</CardDescription>
         </CardHeader>
         <CardContent>
-          <p className="text-sm ink-muted-foreground">
+          <p className="body-sm ink-muted-foreground">
             The whole card is the link. Hover it or tab to it to see the states.
           </p>
         </CardContent>
