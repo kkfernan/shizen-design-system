@@ -7,7 +7,7 @@ Instructions for AI agents and developers building UI with Shizen. Read this bef
 ## Principles
 
 - **Natural and calm.** Shizen (自然) means "nature". Warm neutral grays, a muted sage brand color, generous whitespace, soft shadows.
-- **Serif headings, sans body.** Lora for headings, Geist for UI and body text, Geist Mono for code.
+- **Serif on pages, sans in components.** Lora (`heading-lora-*`) is for page and marketing headings only. Everything in `src/components/ui` uses Geist, titles included (`heading-geist-*`). Geist Mono is for code.
 - **Semantic first.** Components use semantic tokens (`primary`, `muted`, `border`), never raw color values.
 - **Accessible by default.** Text and background pairs meet WCAG AA (4.5:1) in light and dark mode.
 - **Code is the source of truth.** Figma is updated to match the code, not the other way around. Code names mirror Figma names; the docs token-mapping page lists both. If code and Figma disagree, the code is right: do not change code to match Figma without being asked, and flag the mismatch.
@@ -48,7 +48,7 @@ Two layers. Always use the semantic layer.
 
 - Use the text-style utilities, one per Figma text style: `heading-lora-{base..7xl}`, `heading-geist-{base..7xl}`, `body-{sm,base,lg}`, `label-{sm,base}`, `eyebrow-{sm,md,lg,xl}`, `caption`, `code`.
 - Add `font-medium`, `font-semibold`, `font-bold` or `italic` for weight and italic variants. Example: Figma "Heading/Lora/2xl/SemiBold Italic" is `heading-lora-2xl font-semibold italic`.
-- `h1` to `h3` default to Lora. Do not set font families by hand.
+- `h1` to `h3` default to Lora. A component title that renders as a heading element (Dialog, Sheet, Drawer) must set `heading-geist-*` so it stays sans. Never use `heading-lora-*` or `font-heading` inside a component. Do not set font families by hand.
 - Size scale is `text-2xs` through `text-7xl`. Line heights: `leading-tight` (1.2), `leading-normal` (1.5), `leading-relaxed` (1.75). Tracking: `tracking-{normal,wide,wider,widest}`.
 
 ### Radius, elevation, layout
