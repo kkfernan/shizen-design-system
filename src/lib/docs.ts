@@ -177,7 +177,8 @@ export const components: ComponentDocPage[] = [
     section: "components",
     examples: [
       main(),
-      { name: "variants", title: "Variants" },
+      { name: "variants", title: "Styles" },
+      { name: "colors", title: "Colors", description: "color takes the six styles (default, secondary, destructive, outline, ghost, link) or any primitive color to tint the badge." },
       { name: "with-icon", title: "With icon", description: "Put an icon before or after the text. Icons render at 12px." },
     ],
   },

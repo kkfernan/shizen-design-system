@@ -117,7 +117,7 @@ export default function Home() {
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {study.tags.map((tag) => (
-                      <Badge key={tag} variant="secondary" className="text-xs font-normal">
+                      <Badge key={tag} color="secondary" className="text-xs font-normal">
                         {tag}
                       </Badge>
                     ))}

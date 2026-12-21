@@ -9,11 +9,11 @@ export default function BadgeWithIconDemo() {
         <LeafIcon />
         In season
       </Badge>
-      <Badge variant="secondary">
+      <Badge color="secondary">
         Ready to harvest
         <ArrowRightIcon />
       </Badge>
-      <Badge variant="outline">
+      <Badge color="outline">
         <SproutIcon />
         Seedling
         <ArrowRightIcon />
