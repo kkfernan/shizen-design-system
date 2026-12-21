@@ -15,17 +15,17 @@ import {
   useComboboxAnchor,
 } from "@/components/ui/combobox";
 
-const herbs = ["Basil", "Chives", "Mint", "Parsley", "Rosemary", "Thyme"];
+const teas = ["Sencha", "Genmaicha", "Hojicha", "Matcha", "Oolong", "Jasmine"];
 
 export default function ComboboxMultipleDemo() {
   const anchor = useComboboxAnchor();
 
   return (
-    <Combobox multiple items={herbs} defaultValue={["Basil", "Mint"]}>
+    <Combobox multiple items={teas} defaultValue={["Sencha", "Hojicha"]}>
       <ComboboxChips
         ref={anchor}
-        label="Herb bed"
-        hint="Pick everything you plan to grow."
+        label="Tea shelf"
+        hint="Pick everything you want to brew this week."
         className="w-72"
       >
         <ComboboxValue>
@@ -35,14 +35,14 @@ export default function ComboboxMultipleDemo() {
                 <ComboboxChip key={value}>{value}</ComboboxChip>
               ))}
               <ComboboxChipsInput
-                placeholder={values.length ? "" : "Add herbs..."}
+                placeholder={values.length ? "" : "Add teas..."}
               />
             </React.Fragment>
           )}
         </ComboboxValue>
       </ComboboxChips>
       <ComboboxContent anchor={anchor}>
-        <ComboboxEmpty>No herb found.</ComboboxEmpty>
+        <ComboboxEmpty>No tea found.</ComboboxEmpty>
         <ComboboxList>
           {(item: string) => (
             <ComboboxItem key={item} value={item}>

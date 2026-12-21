@@ -9,18 +9,18 @@ import {
   ComboboxList,
 } from "@/components/ui/combobox";
 
-const herbs = ["Basil", "Chives", "Mint", "Parsley", "Rosemary", "Thyme"];
+const teas = ["Sencha", "Genmaicha", "Hojicha", "Matcha", "Oolong", "Jasmine"];
 
 export default function ComboboxDemo() {
   return (
-    <Combobox items={herbs}>
+    <Combobox items={teas}>
       <ComboboxInput
-        label="Herb"
-        placeholder="Search herbs..."
+        label="Tea"
+        placeholder="Search teas..."
         className="w-64"
       />
       <ComboboxContent>
-        <ComboboxEmpty>No herb found.</ComboboxEmpty>
+        <ComboboxEmpty>No tea found.</ComboboxEmpty>
         <ComboboxList>
           {(item: string) => (
             <ComboboxItem key={item} value={item}>

@@ -9,19 +9,19 @@ import {
   ComboboxList,
 } from "@/components/ui/combobox";
 
-const herbs = ["Basil", "Chives", "Mint", "Parsley", "Rosemary", "Thyme"];
+const teas = ["Sencha", "Genmaicha", "Hojicha", "Matcha", "Oolong", "Jasmine"];
 
 export default function ComboboxHintErrorDemo() {
   return (
     <div className="flex w-64 flex-col gap-6">
-      <Combobox items={herbs}>
+      <Combobox items={teas}>
         <ComboboxInput
-          label="Herb"
+          label="Tea"
           hint="Start typing to filter the list."
-          placeholder="Search herbs..."
+          placeholder="Search teas..."
         />
         <ComboboxContent>
-          <ComboboxEmpty>No herb found.</ComboboxEmpty>
+          <ComboboxEmpty>No tea found.</ComboboxEmpty>
           <ComboboxList>
             {(item: string) => (
               <ComboboxItem key={item} value={item}>
@@ -31,15 +31,15 @@ export default function ComboboxHintErrorDemo() {
           </ComboboxList>
         </ComboboxContent>
       </Combobox>
-      <Combobox items={herbs}>
+      <Combobox items={teas}>
         <ComboboxInput
-          label="Herb"
+          label="Tea"
           hint="Start typing to filter the list."
-          error="Pick the herb you want to plant first."
-          placeholder="Search herbs..."
+          error="Pick a tea to steep first."
+          placeholder="Search teas..."
         />
         <ComboboxContent>
-          <ComboboxEmpty>No herb found.</ComboboxEmpty>
+          <ComboboxEmpty>No tea found.</ComboboxEmpty>
           <ComboboxList>
             {(item: string) => (
               <ComboboxItem key={item} value={item}>
