@@ -13,6 +13,7 @@ import Demo8 from "./badge/default"
 import Demo9 from "./badge/variants"
 import DemoBadgeWithIcon from "./badge/with-icon"
 import DemoBadgeColors from "./badge/colors"
+import DemoBadgeRemovable from "./badge/removable"
 import Demo10 from "./breadcrumb/default"
 import Demo11 from "./bubble/default"
 import Demo12 from "./button-group/default"
@@ -35,6 +36,8 @@ import DemoCheckboxCard from "./checkbox/card"
 import Demo26 from "./collapsible/default"
 import Demo27 from "./colors/default"
 import Demo28 from "./combobox/default"
+import DemoComboboxMultiple from "./combobox/multiple"
+import DemoComboboxHintError from "./combobox/with-hint-and-error"
 import Demo29 from "./command/default"
 import Demo30 from "./context-menu/default"
 import Demo31 from "./dialog/default"
@@ -141,6 +144,7 @@ export const demos: Record<string, ComponentType> = {
   "badge/variants": Demo9,
   "badge/with-icon": DemoBadgeWithIcon,
   "badge/colors": DemoBadgeColors,
+  "badge/removable": DemoBadgeRemovable,
   "breadcrumb/default": Demo10,
   "bubble/default": Demo11,
   "button-group/default": Demo12,
@@ -163,6 +167,8 @@ export const demos: Record<string, ComponentType> = {
   "collapsible/default": Demo26,
   "colors/default": Demo27,
   "combobox/default": Demo28,
+  "combobox/multiple": DemoComboboxMultiple,
+  "combobox/with-hint-and-error": DemoComboboxHintError,
   "command/default": Demo29,
   "context-menu/default": Demo30,
   "dialog/default": Demo31,

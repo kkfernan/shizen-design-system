@@ -1,6 +1,7 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { Slot } from "radix-ui"
+import { XIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
@@ -82,20 +83,47 @@ const badgeVariants = cva(
  * State (Default, Hover, Focus, Invalid)  -> :hover (links and buttons only), :focus-visible, aria-invalid
  * Appearance (Tinted, Outline)           -> appearance: only for the primitive colors; the six styles ignore it
  *   (Outline appearance is drawn only on the primitive colors in Figma)
+ * Show remove button                      -> onRemove: shows a 16px × button at the end; BadgeRemove is the same button for custom badges
  * Show leading icon + Leading icon        -> an icon child before the text (12px)
  * Show trailing icon + Trailing icon      -> an icon child after the text (12px)
  * Label                                    -> children
  * Not drawn in Figma: the Link style underline on hover (Figma shares text formatting across variants).
  * Height is fixed at 20px; padding is 8px each side, with or without icons.
  */
+const badgeRemoveClasses =
+  "-mr-0.5 grid size-4 shrink-0 cursor-pointer place-items-center rounded-full opacity-60 outline-none hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring/50 [&_svg]:size-3"
+
+function BadgeRemove({
+  className,
+  ...props
+}: React.ComponentProps<"button">) {
+  return (
+    <button
+      type="button"
+      data-slot="badge-remove"
+      aria-label="Remove"
+      className={cn(badgeRemoveClasses, className)}
+      {...props}
+    >
+      <XIcon className="pointer-events-none" />
+    </button>
+  )
+}
+
 function Badge({
   className,
   color = "default",
   appearance = "tinted",
   asChild = false,
+  onRemove,
+  children,
   ...props
 }: React.ComponentProps<"span"> &
-  VariantProps<typeof badgeVariants> & { asChild?: boolean }) {
+  VariantProps<typeof badgeVariants> & {
+    asChild?: boolean
+    /** Shows a remove (×) button at the end and calls this when it is pressed. Not available with asChild. */
+    onRemove?: () => void
+  }) {
   const Comp = asChild ? Slot.Root : "span"
 
   return (
@@ -105,8 +133,11 @@ function Badge({
       data-appearance={appearance}
       className={cn(badgeVariants({ color, appearance }), className)}
       {...props}
-    />
+    >
+      {children}
+      {onRemove && !asChild ? <BadgeRemove onClick={onRemove} /> : null}
+    </Comp>
   )
 }
 
-export { Badge, badgeVariants }
+export { Badge, BadgeRemove, badgeRemoveClasses, badgeVariants }

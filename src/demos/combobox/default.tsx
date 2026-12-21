@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import {
   Combobox,
@@ -7,20 +7,28 @@ import {
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
-} from "@/components/ui/combobox"
+} from "@/components/ui/combobox";
 
-const frameworks = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"]
+const herbs = ["Basil", "Chives", "Mint", "Parsley", "Rosemary", "Thyme"];
 
 export default function ComboboxDemo() {
   return (
-    <Combobox items={frameworks}>
-      <ComboboxInput placeholder="Search framework..." className="w-56" />
+    <Combobox items={herbs}>
+      <ComboboxInput
+        label="Herb"
+        placeholder="Search herbs..."
+        className="w-64"
+      />
       <ComboboxContent>
-        <ComboboxEmpty>No framework found.</ComboboxEmpty>
+        <ComboboxEmpty>No herb found.</ComboboxEmpty>
         <ComboboxList>
-          {(item: string) => <ComboboxItem key={item} value={item} />}
+          {(item: string) => (
+            <ComboboxItem key={item} value={item}>
+              {item}
+            </ComboboxItem>
+          )}
         </ComboboxList>
       </ComboboxContent>
     </Combobox>
-  )
+  );
 }

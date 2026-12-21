@@ -179,6 +179,7 @@ export const components: ComponentDocPage[] = [
       main(),
       { name: "variants", title: "Styles" },
       { name: "colors", title: "Colors", description: "color takes the six styles (default, secondary, destructive, outline, ghost, link) or any primitive color. Primitive colors are tinted by default; pass appearance=\"outline\" for a bordered version." },
+      { name: "removable", title: "Removable", description: "Pass onRemove to show a × button at the end. Combobox chips use the same button." },
       { name: "with-icon", title: "With icon", description: "Put an icon before or after the text. Icons render at 12px." },
     ],
   },
@@ -331,7 +332,21 @@ export const components: ComponentDocPage[] = [
     title: "Combobox",
     description: "Autocomplete input and command palette with a list of suggestions.",
     section: "components",
-    examples: [main()],
+    examples: [
+      main(),
+      {
+        name: "multiple",
+        title: "Multiple",
+        description:
+          "Pass multiple to Combobox and use ComboboxChips to pick several values. Each pick shows as a removable chip, which is a secondary Badge.",
+      },
+      {
+        name: "with-hint-and-error",
+        title: "Label, hint and error",
+        description:
+          "ComboboxInput and ComboboxChips take label, hint and error. error replaces the hint and also sets aria-invalid and the invalid styling.",
+      },
+    ],
   },
   {
     slug: "command",

@@ -4,7 +4,8 @@ import * as React from "react"
 import { Combobox as ComboboxPrimitive } from "@base-ui/react"
 
 import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
+import { badgeRemoveClasses, badgeVariants } from "@/components/ui/badge"
+import { FormControl, type FormControlProps } from "@/components/ui/form-control"
 import {
   InputGroup,
   InputGroupAddon,
@@ -14,6 +15,11 @@ import {
 import { ChevronDownIcon, XIcon, CheckIcon } from "lucide-react"
 
 const Combobox = ComboboxPrimitive.Root
+
+type ControlA11y = { id: string; "aria-invalid"?: true; "aria-describedby"?: string }
+
+// ComboboxChips owns the label, hint and error; its input reads the ids from here.
+const ControlA11yContext = React.createContext<ControlA11y | null>(null)
 
 function ComboboxValue({ ...props }: ComboboxPrimitive.Value.Props) {
   return <ComboboxPrimitive.Value data-slot="combobox-value" {...props} />
@@ -49,40 +55,65 @@ function ComboboxClear({ className, ...props }: ComboboxPrimitive.Clear.Props) {
   )
 }
 
+/**
+ * Figma: ❖ Combobox. Properties map one to one:
+ * Multiple (Off, On)                                -> single: ComboboxInput. multiple: <Combobox multiple> with ComboboxChips
+ * State (Default, Focus, Filled, Disabled, Invalid) -> native :focus, value, disabled, aria-invalid
+ * Show label + Label                                -> label
+ * Show hint text + Hint text                        -> hint
+ * Show error text + Error text (Invalid state)      -> error: replaces the hint and sets aria-invalid
+ * Placeholder                                       -> placeholder
+ * Chips (Multiple only)                             -> ComboboxChip, a secondary Badge with a remove button
+ */
 function ComboboxInput({
   className,
   children,
   disabled = false,
   showTrigger = true,
   showClear = false,
+  label,
+  hint,
+  error,
+  id,
   ...props
 }: ComboboxPrimitive.Input.Props & {
   showTrigger?: boolean
   showClear?: boolean
-}) {
+} & Pick<FormControlProps, "label" | "hint" | "error">) {
   return (
-    <InputGroup className={cn("w-auto", className)}>
-      <ComboboxPrimitive.Input
-        render={<InputGroupInput disabled={disabled} />}
-        {...props}
-      />
-      <InputGroupAddon align="inline-end">
-        {showTrigger && (
-          <InputGroupButton
-            size="icon-xs"
-            hierarchy="ghost"
-            asChild
-            data-slot="input-group-button"
-            className="group-has-data-[slot=combobox-clear]/input-group:hidden data-pressed:bg-transparent"
-            disabled={disabled}
-          >
-            <ComboboxTrigger />
-          </InputGroupButton>
-        )}
-        {showClear && <ComboboxClear disabled={disabled} />}
-      </InputGroupAddon>
-      {children}
-    </InputGroup>
+    <FormControl
+      label={label}
+      hint={hint}
+      error={error}
+      id={id}
+      disabled={disabled}
+      className={cn("w-auto", className)}
+      render={(a11y) => (
+        <InputGroup className={cn("w-auto", className)}>
+          <ComboboxPrimitive.Input
+            render={<InputGroupInput disabled={disabled} />}
+            {...a11y}
+            {...props}
+          />
+          <InputGroupAddon align="inline-end">
+            {showTrigger && (
+              <InputGroupButton
+                size="icon-xs"
+                hierarchy="ghost"
+                asChild
+                data-slot="input-group-button"
+                className="group-has-data-[slot=combobox-clear]/input-group:hidden data-pressed:bg-transparent"
+                disabled={disabled}
+              >
+                <ComboboxTrigger />
+              </InputGroupButton>
+            )}
+            {showClear && <ComboboxClear disabled={disabled} />}
+          </InputGroupAddon>
+          {children}
+        </InputGroup>
+      )}
+    />
   )
 }
 
@@ -216,17 +247,32 @@ function ComboboxSeparator({
 
 function ComboboxChips({
   className,
+  label,
+  hint,
+  error,
+  id,
   ...props
 }: React.ComponentPropsWithRef<typeof ComboboxPrimitive.Chips> &
-  ComboboxPrimitive.Chips.Props) {
+  ComboboxPrimitive.Chips.Props &
+  Pick<FormControlProps, "label" | "hint" | "error" | "id">) {
   return (
-    <ComboboxPrimitive.Chips
-      data-slot="combobox-chips"
-      className={cn(
-        "flex min-h-8 flex-wrap items-center gap-1 rounded-lg border border-input bg-transparent bg-clip-padding px-2.5 py-1 text-sm transition-colors focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20 has-data-[slot=combobox-chip]:px-1 dark:bg-input/30 dark:has-aria-invalid:border-destructive/50 dark:has-aria-invalid:ring-destructive/40",
-        className
+    <FormControl
+      label={label}
+      hint={hint}
+      error={error}
+      id={id}
+      render={(a11y) => (
+        <ControlA11yContext.Provider value={a11y}>
+          <ComboboxPrimitive.Chips
+            data-slot="combobox-chips"
+            className={cn(
+              "flex min-h-8 flex-wrap items-center gap-1 rounded-lg border border-input bg-transparent bg-clip-padding px-2.5 py-1 text-sm transition-colors focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20 has-data-[slot=combobox-chip]:px-1 dark:bg-input/30 dark:has-aria-invalid:border-destructive/50 dark:has-aria-invalid:ring-destructive/40",
+              className
+            )}
+            {...props}
+          />
+        </ControlA11yContext.Provider>
       )}
-      {...props}
     />
   )
 }
@@ -243,7 +289,8 @@ function ComboboxChip({
     <ComboboxPrimitive.Chip
       data-slot="combobox-chip"
       className={cn(
-        "flex h-[calc(--spacing(5.25))] w-fit items-center justify-center gap-1 rounded-sm bg-muted px-1.5 text-xs font-medium whitespace-nowrap ink-foreground has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50 has-data-[slot=combobox-chip-remove]:pr-0",
+        badgeVariants({ color: "secondary" }),
+        "has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50 has-data-[slot=combobox-chip-remove]:pr-1",
         className
       )}
       {...props}
@@ -251,9 +298,9 @@ function ComboboxChip({
       {children}
       {showRemove && (
         <ComboboxPrimitive.ChipRemove
-          render={<Button hierarchy="ghost" size="xs" variant="icon-only" />}
-          className="-ml-1 opacity-50 hover:opacity-100"
           data-slot="combobox-chip-remove"
+          aria-label="Remove"
+          className={badgeRemoveClasses}
         >
           <XIcon className="pointer-events-none" />
         </ComboboxPrimitive.ChipRemove>
@@ -266,10 +313,12 @@ function ComboboxChipsInput({
   className,
   ...props
 }: ComboboxPrimitive.Input.Props) {
+  const a11y = React.useContext(ControlA11yContext)
   return (
     <ComboboxPrimitive.Input
       data-slot="combobox-chip-input"
       className={cn("min-w-16 flex-1 outline-none", className)}
+      {...(a11y ?? {})}
       {...props}
     />
   )
