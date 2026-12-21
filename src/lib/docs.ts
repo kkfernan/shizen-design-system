@@ -175,7 +175,11 @@ export const components: ComponentDocPage[] = [
     title: "Badge",
     description: "Displays a badge or a component that looks like a badge.",
     section: "components",
-    examples: [main(), { name: "variants", title: "Variants" }],
+    examples: [
+      main(),
+      { name: "variants", title: "Variants" },
+      { name: "with-icon", title: "With icon", description: "Put an icon before or after the text. Icons render at 12px." },
+    ],
   },
   {
     slug: "branded-nav-item",

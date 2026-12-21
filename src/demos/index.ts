@@ -11,6 +11,7 @@ import Demo6 from "./avatar/default"
 import Demo7 from "./avatar/sizes"
 import Demo8 from "./badge/default"
 import Demo9 from "./badge/variants"
+import DemoBadgeWithIcon from "./badge/with-icon"
 import Demo10 from "./breadcrumb/default"
 import Demo11 from "./bubble/default"
 import Demo12 from "./button-group/default"
@@ -137,6 +138,7 @@ export const demos: Record<string, ComponentType> = {
   "avatar/sizes": Demo7,
   "badge/default": Demo8,
   "badge/variants": Demo9,
+  "badge/with-icon": DemoBadgeWithIcon,
   "breadcrumb/default": Demo10,
   "bubble/default": Demo11,
   "button-group/default": Demo12,
