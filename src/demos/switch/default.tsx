@@ -1,11 +1,5 @@
-import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 
 export default function SwitchDemo() {
-  return (
-    <div className="flex items-center gap-2">
-      <Switch id="airplane-mode" defaultChecked />
-      <Label htmlFor="airplane-mode">Airplane mode</Label>
-    </div>
-  )
+  return <Switch id="greenhouse-lights" defaultChecked label="Greenhouse lights" />
 }

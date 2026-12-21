@@ -77,6 +77,9 @@ import Demo64 from "./slider/default"
 import Demo65 from "./sonner/default"
 import Demo66 from "./spinner/default"
 import Demo67 from "./switch/default"
+import DemoSwitchSizes from "./switch/sizes"
+import DemoSwitchDisabled from "./switch/disabled"
+import DemoSwitchHintError from "./switch/with-hint-and-error"
 import Demo68 from "./table/default"
 import Demo69 from "./tabs/default"
 import Demo70 from "./textarea/default"
@@ -197,6 +200,9 @@ export const demos: Record<string, ComponentType> = {
   "sonner/default": Demo65,
   "spinner/default": Demo66,
   "switch/default": Demo67,
+  "switch/sizes": DemoSwitchSizes,
+  "switch/disabled": DemoSwitchDisabled,
+  "switch/with-hint-and-error": DemoSwitchHintError,
   "table/default": Demo68,
   "tabs/default": Demo69,
   "textarea/default": Demo70,
