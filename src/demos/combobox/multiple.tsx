@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
 import {
   Combobox,
@@ -13,12 +13,12 @@ import {
   ComboboxList,
   ComboboxValue,
   useComboboxAnchor,
-} from "@/components/ui/combobox";
+} from "@/components/ui/combobox"
 
-const teas = ["Sencha", "Genmaicha", "Hojicha", "Matcha", "Oolong", "Jasmine"];
+const teas = ["Sencha", "Genmaicha", "Hojicha", "Matcha", "Oolong", "Jasmine"]
 
 export default function ComboboxMultipleDemo() {
-  const anchor = useComboboxAnchor();
+  const anchor = useComboboxAnchor()
 
   return (
     <Combobox multiple items={teas} defaultValue={["Sencha", "Hojicha"]}>
@@ -52,5 +52,5 @@ export default function ComboboxMultipleDemo() {
         </ComboboxList>
       </ComboboxContent>
     </Combobox>
-  );
+  )
 }

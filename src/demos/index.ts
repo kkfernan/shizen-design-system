@@ -53,6 +53,8 @@ import DemoIconBubbleTransparent from "./icon-bubble/transparent"
 import Demo40 from "./input-group/default"
 import Demo41 from "./input-otp/default"
 import Demo42 from "./input/default"
+import DemoInputWithIcons from "./input/with-icons"
+import DemoInputFormats from "./input/formats"
 import Demo43 from "./input/disabled"
 import Demo44 from "./input/with-label"
 import DemoSelectHintError from "./select/with-hint-and-error"
@@ -184,6 +186,8 @@ export const demos: Record<string, ComponentType> = {
   "input-group/default": Demo40,
   "input-otp/default": Demo41,
   "input/default": Demo42,
+  "input/with-icons": DemoInputWithIcons,
+  "input/formats": DemoInputFormats,
   "input/disabled": Demo43,
   "input/with-label": Demo44,
   "input/with-hint-and-error": DemoInputHintError,

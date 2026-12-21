@@ -1,4 +1,4 @@
-"use client";
+"use client"
 
 import {
   Combobox,
@@ -7,9 +7,9 @@ import {
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
-} from "@/components/ui/combobox";
+} from "@/components/ui/combobox"
 
-const teas = ["Sencha", "Genmaicha", "Hojicha", "Matcha", "Oolong", "Jasmine"];
+const teas = ["Sencha", "Genmaicha", "Hojicha", "Matcha", "Oolong", "Jasmine"]
 
 export default function ComboboxHintErrorDemo() {
   return (
@@ -50,5 +50,5 @@ export default function ComboboxHintErrorDemo() {
         </ComboboxContent>
       </Combobox>
     </div>
-  );
+  )
 }

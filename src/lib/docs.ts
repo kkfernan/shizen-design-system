@@ -440,6 +440,18 @@ export const components: ComponentDocPage[] = [
         description:
           "Pass label, hint and error to get the full field. error replaces the hint and also sets aria-invalid and the invalid styling.",
       },
+      {
+        name: "with-icons",
+        title: "With icons",
+        description:
+          "leftIcon and rightIcon take an icon or short text. They are built on Input Group, so they match its spacing and focus ring.",
+      },
+      {
+        name: "formats",
+        title: "Formats",
+        description:
+          'format groups the value as you type: "phone", "card", "expiry", "cvc" or "currency". It also sets the right keyboard and autocomplete, and a default left icon (pass leftIcon={null} to remove it). onChange gives you the formatted text.',
+      },
       { name: "disabled", title: "Disabled" },
     ],
   },
