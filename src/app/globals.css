@@ -52,6 +52,7 @@
   --color-yellow-*: initial;
   --color-teal-*: initial;
   --color-sakura-*: initial;
+  --color-sand-*: initial;
   --color-neutral-100: var(--neutral-100);
   --color-neutral-200: var(--neutral-200);
   --color-neutral-300: var(--neutral-300);
@@ -184,6 +185,18 @@
   --color-sakura-1000: var(--sakura-1000);
   --color-sakura-1100: var(--sakura-1100);
   --color-sakura-1200: var(--sakura-1200);
+  --color-sand-100: var(--sand-100);
+  --color-sand-200: var(--sand-200);
+  --color-sand-300: var(--sand-300);
+  --color-sand-400: var(--sand-400);
+  --color-sand-500: var(--sand-500);
+  --color-sand-600: var(--sand-600);
+  --color-sand-700: var(--sand-700);
+  --color-sand-800: var(--sand-800);
+  --color-sand-900: var(--sand-900);
+  --color-sand-1000: var(--sand-1000);
+  --color-sand-1100: var(--sand-1100);
+  --color-sand-1200: var(--sand-1200);
   /* Sage text that meets WCAG AA (4.5:1) on every surface — use as ink-brand */
   --color-brand: var(--ink-brand);
   --color-popover-foreground: var(--popover-foreground);
@@ -606,6 +619,20 @@
     --sakura-1000: hsl(347 38% 19%);
     --sakura-1100: hsl(347 34% 13%);
     --sakura-1200: hsl(347 30% 8%);
+
+    /* Sand — warm neutral accent, like raked sand in a zen garden. Fill with white text: 600. Fill with dark text: 400 or 500. Text on light surfaces: 600. Text on dark surfaces: 400 or 500. */
+    --sand-100: hsl(40 45% 96%);
+    --sand-200: hsl(40 42% 91%);
+    --sand-300: hsl(39 40% 83%);
+    --sand-400: hsl(38 38% 72%);
+    --sand-500: hsl(37 36% 62%);
+    --sand-600: hsl(36 34% 41%);
+    --sand-700: hsl(35 32% 34%);
+    --sand-800: hsl(34 30% 28%);
+    --sand-900: hsl(34 28% 22%);
+    --sand-1000: hsl(34 26% 16%);
+    --sand-1100: hsl(34 24% 11%);
+    --sand-1200: hsl(34 22% 8%);
 
     --white: hsl(0 0% 100%);
   }

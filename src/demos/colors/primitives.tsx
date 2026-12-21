@@ -198,6 +198,24 @@ const ramps = [
       { step: 1200, className: "surface-sakura-1200" },
     ],
   },
+  {
+    name: "Sand",
+    note: "Warm neutral accent, like raked sand in a zen garden. Fill with white text: 600. Fill with dark text: 400 or 500. Text on light surfaces: 600. Text on dark surfaces: 400 or 500.",
+    steps: [
+      { step: 100, className: "surface-sand-100" },
+      { step: 200, className: "surface-sand-200" },
+      { step: 300, className: "surface-sand-300" },
+      { step: 400, className: "surface-sand-400" },
+      { step: 500, className: "surface-sand-500" },
+      { step: 600, className: "surface-sand-600" },
+      { step: 700, className: "surface-sand-700" },
+      { step: 800, className: "surface-sand-800" },
+      { step: 900, className: "surface-sand-900" },
+      { step: 1000, className: "surface-sand-1000" },
+      { step: 1100, className: "surface-sand-1100" },
+      { step: 1200, className: "surface-sand-1200" },
+    ],
+  },
 ]
 
 export default function ColorsPrimitivesDemo() {
